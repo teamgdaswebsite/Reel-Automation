@@ -5,27 +5,29 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-[#eaeaea] py-14">
+    <footer className="bg-[#f8f7f7] border-t border-[#ebebeb] py-14">
       <div className="lunera-container">
-        <div className="flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-[#f0f0f0]">
+        <div className="flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-[#eae8e5]">
           <div className="max-w-xs">
             <Link href="/" className="inline-flex items-center gap-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-[#0a0a0a] flex items-center justify-center text-white font-semibold text-[11px]">
+              <div className="w-7 h-7 rounded-full glow-azure-gradient flex items-center justify-center text-white font-semibold text-[11px]">
                 SR
               </div>
-              <span className="font-semibold text-[16px] tracking-[-0.03em] text-black">
-                StartupRoad <span className="text-[#4686fe]">AI</span>
+              <span className="font-semibold text-[15px] tracking-[-0.03em] text-[#212121]">
+                StartupRoad <span className="text-[#0085ee]">AI</span>
               </span>
             </Link>
-            <p className="text-sm text-[#666666] leading-relaxed">
+            <p className="text-[13px] text-[#696969] leading-relaxed">
               5 branded Instagram pages built, checked, and scaled for daily organic sales.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-8 sm:gap-14 text-sm">
+          <div className="grid grid-cols-3 gap-8 sm:gap-14 text-[13px]">
             <div>
-              <p className="font-medium text-black mb-3 text-xs uppercase tracking-wider">Product</p>
-              <ul className="space-y-2.5 text-[#666666]">
+              <p className="font-semibold text-[#212121] mb-3 text-[11px] uppercase tracking-wider">
+                Product
+              </p>
+              <ul className="space-y-2.5 text-[#696969]">
                 <li>
                   <Link href="/#visual-proof" className="hover:text-black transition-colors">
                     Live Preview
@@ -45,8 +47,10 @@ export function Footer() {
             </div>
 
             <div>
-              <p className="font-medium text-black mb-3 text-xs uppercase tracking-wider">Resources</p>
-              <ul className="space-y-2.5 text-[#666666]">
+              <p className="font-semibold text-[#212121] mb-3 text-[11px] uppercase tracking-wider">
+                Resources
+              </p>
+              <ul className="space-y-2.5 text-[#696969]">
                 <li>
                   <Link href="/blog" className="hover:text-black transition-colors">
                     Playbooks
@@ -66,8 +70,10 @@ export function Footer() {
             </div>
 
             <div>
-              <p className="font-medium text-black mb-3 text-xs uppercase tracking-wider">Legal</p>
-              <ul className="space-y-2.5 text-[#666666]">
+              <p className="font-semibold text-[#212121] mb-3 text-[11px] uppercase tracking-wider">
+                Legal
+              </p>
+              <ul className="space-y-2.5 text-[#696969]">
                 <li>
                   <Link
                     href="/legal-terms/privacy-policy"

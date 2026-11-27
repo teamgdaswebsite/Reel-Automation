@@ -25,29 +25,29 @@ export function Navbar({ onDeployClick }: { onDeployClick?: () => void }) {
   ];
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
-        scrolled
-          ? "bg-white/85 backdrop-blur-xl border-b border-[#eaeaea]"
-          : "bg-white/75 backdrop-blur-md border-b border-transparent"
-      }`}
-    >
-      <div className="lunera-container h-[68px] flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-7 h-7 rounded-lg bg-[#0a0a0a] flex items-center justify-center text-white font-semibold text-[11px] tracking-tight">
+    <header className="sticky top-0 z-50 w-full px-4 sm:px-6 pt-3 pb-2 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-[1060px] mx-auto h-[58px] px-4 sm:px-5 rounded-full flex items-center justify-between transition-all duration-300 ${
+          scrolled
+            ? "bg-white/90 backdrop-blur-xl border border-[#ebebeb] shadow-[0_2px_8px_rgba(14,52,69,0.06),0_10px_28px_-8px_rgba(14,52,69,0.12)]"
+            : "bg-white/75 backdrop-blur-md border border-[#ebebeb]/80 shadow-[0_1px_4px_rgba(12,12,13,0.05)]"
+        }`}
+      >
+        <Link href="/" className="flex items-center gap-2 group">
+          <div className="w-7 h-7 rounded-full glow-azure-gradient flex items-center justify-center text-white font-semibold text-[11px] tracking-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
             SR
           </div>
-          <span className="font-semibold text-[16px] tracking-[-0.03em] text-black">
-            StartupRoad <span className="text-[#4686fe]">AI</span>
+          <span className="font-semibold text-[15px] tracking-[-0.03em] text-[#212121]">
+            StartupRoad <span className="text-[#0085ee]">AI</span>
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="text-[13.5px] font-medium text-[#666666] hover:text-black transition-colors"
+              className="text-[13px] font-medium text-[#696969] hover:text-black transition-colors"
             >
               {link.label}
             </Link>
@@ -59,7 +59,7 @@ export function Navbar({ onDeployClick }: { onDeployClick?: () => void }) {
             <LuneraButton
               variant="primary"
               onClick={onDeployClick}
-              className="px-4 py-2 text-[13px]"
+              className="px-4 py-2 text-[12.5px]"
             >
               Launch 5 Pages
             </LuneraButton>
@@ -67,7 +67,7 @@ export function Navbar({ onDeployClick }: { onDeployClick?: () => void }) {
             <LuneraButton
               variant="primary"
               href="/#pricing"
-              className="px-4 py-2 text-[13px]"
+              className="px-4 py-2 text-[12.5px]"
             >
               Launch 5 Pages
             </LuneraButton>
@@ -77,7 +77,7 @@ export function Navbar({ onDeployClick }: { onDeployClick?: () => void }) {
         <button
           aria-label="Toggle Menu"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 rounded-lg border border-[#eaeaea] text-black"
+          className="md:hidden p-2 rounded-full border border-[#ebebeb] text-black bg-white"
         >
           {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
@@ -86,11 +86,11 @@ export function Navbar({ onDeployClick }: { onDeployClick?: () => void }) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ height: 0, opacity: 0, y: -6 }}
+            animate={{ height: "auto", opacity: 1, y: 0 }}
+            exit={{ height: 0, opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden bg-white border-b border-[#eaeaea]"
+            className="pointer-events-auto md:hidden mt-2 max-w-[1060px] mx-auto overflow-hidden bg-white/95 backdrop-blur-xl rounded-[24px] border border-[#ebebeb] shadow-[0_14px_34px_-10px_rgba(14,52,69,0.16)]"
           >
             <div className="px-5 py-4 flex flex-col gap-2">
               {navLinks.map((link) => (
@@ -98,7 +98,7 @@ export function Navbar({ onDeployClick }: { onDeployClick?: () => void }) {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 text-sm font-medium text-[#171717] hover:text-[#4686fe] border-b border-[#f4f4f5] last:border-0"
+                  className="py-2 text-sm font-medium text-[#212121] hover:text-[#0085ee] border-b border-[#f4f3f1] last:border-0"
                 >
                   {link.label}
                 </Link>

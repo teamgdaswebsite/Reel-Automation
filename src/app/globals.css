@@ -2,33 +2,34 @@
 
 @layer base {
   :root {
-    --lunera-white: #ffffff;
-    --lunera-surface: #f8fafc;
-    --lunera-surface-alt: #f1f5f9;
-    --lunera-surface-muted: #eaeef5;
-    --lunera-border: #e5eaf2;
-    --lunera-border-strong: #cfd8e6;
-    --lunera-gray-600: #737373;
-    --lunera-text-muted: #52525b;
-    --lunera-text-dark: #18181b;
-    --lunera-black: #0a0a0a;
+    /* Glow-inspired Warm Porcelain + Deep Petrol + Luminous Azure + Champagne Palette */
+    --glow-white: #ffffff;
+    --glow-porcelain: #f8f7f7;
+    --glow-stone: #f2f1ef;
+    --glow-border: #ebebeb;
+    --glow-border-strong: #dcdad7;
+    --glow-ink: #000000;
+    --glow-ink-soft: #212121;
+    --glow-muted: #696969;
 
-    --lunera-blue: #4686fe;
-    --lunera-blue-light: #659bff;
-    --lunera-star: #f59e0b;
-    --lunera-positive: #16a34a;
+    --glow-blue: #0085ee;
+    --glow-blue-deep: #0a77c9;
+    --glow-blue-sky: #72bdf7;
+    --glow-petrol: #102329;
+    --glow-gold: #c2a463;
+    --glow-positive: #16a34a;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--lunera-white);
-  color: var(--lunera-black);
+  background-color: var(--glow-white);
+  color: var(--glow-ink);
 }
 
 body {
-  background-color: var(--lunera-white);
-  color: var(--lunera-black);
+  background-color: var(--glow-white);
+  color: var(--glow-ink);
   font-family: var(--font-geist-sans), var(--font-inter-tight), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "cv03" on, "cv04" on, "cv11" on;
   -webkit-font-smoothing: antialiased;
@@ -37,18 +38,18 @@ body {
 }
 
 ::selection {
-  background: var(--lunera-blue);
-  color: var(--lunera-white);
+  background: var(--glow-blue);
+  color: var(--glow-white);
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--lunera-surface);
+  background: var(--glow-porcelain);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--lunera-border-strong);
+  background: var(--glow-border-strong);
   border-radius: 3px;
 }
 
@@ -67,68 +68,137 @@ body {
   }
 }
 
-/* ==================== PREMIUM EDITORIAL BACKGROUNDS ==================== */
+/* ==================== GLOW-INSPIRED SURFACES & BACKGROUNDS ==================== */
 
-/* Subtle print-quality tactile grain overlay (zero performance hit) */
+/* Subtle print-quality tactile grain */
 .bg-grain-subtle {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
 /* Edge-fading architectural hairline grid */
 .bg-minimal-grid {
   background-image:
-    linear-gradient(to right, rgba(30, 58, 138, 0.048) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 58, 138, 0.048) 1px, transparent 1px);
+    linear-gradient(to right, rgba(16, 35, 41, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 35, 41, 0.045) 1px, transparent 1px);
   background-size: 52px 52px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 28%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 28%, transparent 100%);
 }
 
-/* Crisp Studio Dot Matrix */
+/* Warm tactile dot matrix */
 .bg-studio-dots {
-  background-image: radial-gradient(rgba(30, 58, 138, 0.095) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(16, 35, 41, 0.085) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* 1. Premium Pearl + Prism Aurora Hero Backdrop */
+/* 1. Hero: Warm Porcelain + Luminous Sky-Azure & Champagne Mist */
 .bg-premium-hero {
   background:
-    radial-gradient(ellipse 72% 48% at 50% -4%, rgba(70, 134, 254, 0.17), transparent 68%),
-    radial-gradient(ellipse 42% 38% at 15% 18%, rgba(129, 140, 248, 0.12), transparent 65%),
-    radial-gradient(ellipse 40% 35% at 86% 16%, rgba(52, 211, 153, 0.09), transparent 65%),
-    linear-gradient(180deg, #f8faff 0%, #ffffff 62%, #fcfdff 100%);
+    radial-gradient(ellipse 68% 46% at 50% -6%, rgba(0, 133, 238, 0.14), transparent 68%),
+    radial-gradient(ellipse 40% 34% at 14% 20%, rgba(194, 164, 99, 0.11), transparent 65%),
+    radial-gradient(ellipse 42% 36% at 88% 18%, rgba(114, 189, 247, 0.13), transparent 65%),
+    linear-gradient(180deg, #f8f7f7 0%, #ffffff 66%, #fcfbfb 100%);
 }
 
-/* 2. Frosted Pearl-Sapphire Studio Section */
+/* 2. Warm Alabaster-Porcelain Studio Section (#f8f7f7) */
 .bg-premium-studio {
   background:
-    radial-gradient(ellipse 65% 45% at 14% 0%, rgba(70, 134, 254, 0.10), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 88% 100%, rgba(16, 185, 129, 0.07), transparent 65%),
-    linear-gradient(180deg, #f3f6fc 0%, #f8faff 50%, #f4f7fb 100%);
+    radial-gradient(ellipse 60% 42% at 12% 0%, rgba(0, 133, 238, 0.075), transparent 66%),
+    radial-gradient(ellipse 52% 40% at 90% 100%, rgba(194, 164, 99, 0.085), transparent 66%),
+    #f8f7f7;
 }
 
-/* 3. Clean Ivory-Silk Light Section */
+/* 3. Pure Silk White Light Section */
 .bg-premium-light {
   background:
-    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(99, 102, 241, 0.065), transparent 68%),
-    linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+    radial-gradient(ellipse 58% 40% at 50% 0%, rgba(0, 133, 238, 0.06), transparent 68%),
+    linear-gradient(180deg, #ffffff 0%, #faf9f8 100%);
 }
 
 /* 4. Flagship Spotlight Pricing Backdrop */
 .bg-premium-pricing {
   background:
-    radial-gradient(ellipse 56% 48% at 50% 24%, rgba(70, 134, 254, 0.13), transparent 70%),
-    radial-gradient(ellipse 35% 30% at 18% 75%, rgba(129, 140, 248, 0.08), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f6f9ff 52%, #ffffff 100%);
+    radial-gradient(ellipse 54% 46% at 50% 26%, rgba(0, 133, 238, 0.11), transparent 70%),
+    radial-gradient(ellipse 36% 32% at 84% 72%, rgba(194, 164, 99, 0.09), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f8f7f7 52%, #ffffff 100%);
 }
 
-/* 5. Obsidian-Sapphire Luxury Dark CTA */
-.bg-premium-dark {
+/* 5. Glow Signature Deep Petrol Surface with Luminous Cyan Inner-Glow */
+.glow-petrol-surface {
   background:
-    radial-gradient(ellipse 65% 55% at 50% -10%, rgba(70, 134, 254, 0.38), transparent 68%),
-    radial-gradient(ellipse 45% 45% at 85% 110%, rgba(16, 185, 129, 0.22), transparent 65%),
-    radial-gradient(ellipse 40% 40% at 10% 100%, rgba(99, 102, 241, 0.24), transparent 65%),
-    #080a10;
+    radial-gradient(ellipse 70% 55% at 50% -15%, rgba(0, 133, 238, 0.34), transparent 66%),
+    radial-gradient(ellipse 50% 45% at 88% 110%, rgba(52, 217, 217, 0.18), transparent 65%),
+    #102329;
+  box-shadow:
+    inset 0px 0.6px 3px rgba(52, 217, 217, 0.04),
+    inset 0px 2.3px 11.4px rgba(52, 217, 217, 0.07),
+    inset 0px 10px 50px rgba(52, 217, 217, 0.17),
+    0px 2px 8px rgba(14, 52, 69, 0.16),
+    0px 16px 44px -10px rgba(14, 52, 69, 0.32);
+}
+
+/* Glow Signature Luminous Azure Gradient Pill/Badge */
+.glow-azure-gradient {
+  background: linear-gradient(145deg, #0085ee 0%, #72bdf7 100%);
+}
+
+/* Glow Signature 3-Layer Precision Light Card */
+.glow-card {
+  background-color: #ffffff;
+  border: 1px solid #ebebeb;
+  border-radius: 28px;
+  box-shadow:
+    0px 0.6px 1.6px -1.5px rgba(0, 0, 0, 0.16),
+    0px 2.3px 6px -3px rgba(0, 0, 0, 0.12),
+    0px 10px 26px -4.5px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glow-card:hover {
+  border-color: rgba(0, 133, 238, 0.32);
+  box-shadow:
+    0px 0.6px 2.3px -0.6px rgba(14, 52, 69, 0.09),
+    0px 2.3px 8.7px -1.2px rgba(14, 52, 69, 0.10),
+    0px 14px 36px -6px rgba(14, 52, 69, 0.14);
+}
+
+/* Glow Signature Recessed Tactile Well (for floating hardware mockups) */
+.glow-well {
+  background: linear-gradient(180deg, #f4f3f1 0%, #f8f7f7 100%);
+  border: 1px solid #eae8e5;
+  box-shadow:
+    inset 0px 0.6px 2.5px -1.3px rgba(0, 0, 0, 0.06),
+    inset 0px 2.3px 9.6px -2.6px rgba(0, 0, 0, 0.05),
+    inset 0px 10px 42px -4px rgba(0, 0, 0, 0.02);
+}
+
+/* Glow Signature Deep Petrol Hardware Drop Shadow */
+.glow-device-shadow {
+  box-shadow:
+    0px 0.6px 2.3px -0.6px rgba(14, 52, 69, 0.11),
+    0px 2.3px 8.7px -1.2px rgba(14, 52, 69, 0.13),
+    0px 10px 38px -1.75px rgba(14, 52, 69, 0.20);
+}
+
+/* Legacy alias kept cleanly mapped to glow-card */
+.lunera-card {
+  background-color: #ffffff;
+  border: 1px solid #ebebeb;
+  border-radius: 28px;
+  box-shadow:
+    0px 0.6px 1.6px -1.5px rgba(0, 0, 0, 0.16),
+    0px 2.3px 6px -3px rgba(0, 0, 0, 0.12),
+    0px 10px 26px -4.5px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.lunera-card:hover {
+  border-color: rgba(0, 133, 238, 0.32);
+  box-shadow:
+    0px 0.6px 2.3px -0.6px rgba(14, 52, 69, 0.09),
+    0px 2.3px 8.7px -1.2px rgba(14, 52, 69, 0.10),
+    0px 14px 36px -6px rgba(14, 52, 69, 0.14);
 }
 
 /* ==================== CRAFTED MICRO-ANIMATIONS ==================== */
@@ -182,19 +252,4 @@ body {
 
 .animate-flow-beam {
   animation: flow-beam 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-/* Frosted Satin Card Elevation */
-.lunera-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  border-radius: 24px;
-  box-shadow: 0 12px 34px -26px rgba(15, 23, 42, 0.14);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.lunera-card:hover {
-  border-color: rgba(70, 134, 254, 0.38);
-  box-shadow: 0 22px 44px -26px rgba(70, 134, 254, 0.24);
 }

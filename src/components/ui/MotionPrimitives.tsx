@@ -135,9 +135,9 @@ export function AnimatedCounter({
     <div ref={ref} className="flex flex-col items-center justify-center text-center px-5 py-2">
       <div className="flex items-baseline text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] text-black">
         <span>{displayValue}</span>
-        <span className="text-[#4686fe]">{suffix}</span>
+        <span className="text-[#0085ee]">{suffix}</span>
       </div>
-      <span className="text-xs sm:text-[13px] text-[#666666] font-medium mt-1">{label}</span>
+      <span className="text-xs sm:text-[13px] text-[#696969] font-medium mt-1">{label}</span>
     </div>
   );
 }
@@ -177,13 +177,13 @@ export function LuneraButton({
 }: LuneraButtonProps) {
   const variants = {
     primary:
-      "bg-black text-white hover:bg-[#1a1a1a] shadow-[0_4px_14px_rgba(0,0,0,0.12)]",
+      "bg-[#102329] text-white hover:bg-[#163038] shadow-[0_2px_6px_rgba(16,35,41,0.22),inset_0_1px_0_rgba(255,255,255,0.16)]",
     outline:
-      "bg-white text-black border border-[#e6e6e6] hover:border-[#cccccc] hover:bg-[#fafafa]",
+      "bg-white text-[#212121] border border-[#e5e5e5] hover:border-[#cccccc] hover:bg-[#f8f7f7] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
     blue:
-      "bg-gradient-to-r from-[#4686fe] to-[#659bff] text-white hover:opacity-95 shadow-[0_6px_20px_rgba(70,134,254,0.28)]",
+      "bg-gradient-to-br from-[#0085ee] to-[#72bdf7] text-white hover:opacity-95 shadow-[0_6px_22px_rgba(0,133,238,0.34),inset_0_1px_0_rgba(255,255,255,0.35)]",
     white:
-      "bg-white text-black hover:bg-[#f4f4f4] shadow-sm",
+      "bg-white text-[#102329] hover:bg-[#f8f7f7] shadow-[0_2px_10px_rgba(0,0,0,0.12)]",
   };
 
   const baseClass = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-[-0.01em] transition-all duration-200 cursor-pointer active:scale-[0.97] hover:scale-[1.02] ${variants[variant]} ${className}`;
