@@ -30,10 +30,7 @@ import {
 } from "@/components/ui/MotionPrimitives";
 import {
   HeroVideoPoster,
-  FivePagesStudioPreview,
-  PostsBioHighlightsMockup,
-  BrandedReelTemplateMockup,
-  CommentPromoMockup,
+  InteractiveSystemShowcase,
 } from "@/components/MinimalVisuals";
 import {
   LUNERA_ASSETS,
@@ -49,8 +46,6 @@ import {
 export default function StartupRoadHomePage() {
   const [isPlayingHeroVideo, setIsPlayingHeroVideo] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [selectedPageIdx, setSelectedPageIdx] = useState<number>(0);
-  const [mobilePreviewTab, setMobilePreviewTab] = useState<0 | 1 | 2>(0);
   const [mobileCompareTab, setMobileCompareTab] = useState<"after" | "before">("after");
   const [mobilePlanIdx, setMobilePlanIdx] = useState<number>(1);
   const [brandInput, setBrandInput] = useState("");
@@ -76,12 +71,6 @@ export default function StartupRoadHomePage() {
     offset: ["start end", "end start"],
   });
   const heroVideoY = useTransform(heroProgress, [0, 1], [8, -14]);
-
-  const previewTabs = [
-    { label: "Posts Grid", sub: "Sales" },
-    { label: "Brand Reel", sub: "Traffic" },
-    { label: "Comments", sub: "Promo" },
-  ] as const;
 
   const mobilePlanLabels = [
     { label: "Starter", price: "₹30k" },
@@ -223,7 +212,7 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 2. LIVE INTERACTIVE VISUAL PROOF ================= */}
+        {/* ================= 2. ONE CRYSTAL-CLEAR 4-STEP INTERACTIVE SYSTEM SHOWCASE ================= */}
         <section
           id="visual-proof"
           className="relative py-14 sm:py-20 tm-section-ice border-y border-[#e7ebf2] scroll-mt-18 overflow-hidden"
@@ -232,14 +221,14 @@ export default function StartupRoadHomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-7 sm:mb-9">
               <div className="max-w-md">
                 <span className="text-[10.5px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
-                  Live System Preview
+                  How It Works Visually
                 </span>
                 <h2 className="text-[22px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1 leading-[1.15]">
-                  See how your 5 pages work.
+                  5 pages in your name. 1 clear flow.
                 </h2>
               </div>
 
-              <div className="flex items-center gap-2 bg-white border border-[#e7ebf2] rounded-full p-1.5 pl-4 shadow-[0_2px_10px_rgba(10,22,48,0.06)] w-full md:w-auto md:min-w-[280px] focus-within:border-[#2463eb] transition-colors">
+              <div className="flex items-center gap-2 bg-white border border-[#e7ebf2] rounded-full p-1.5 pl-4 shadow-[0_2px_10px_rgba(10,22,48,0.06)] w-full md:w-auto md:min-w-[270px] focus-within:border-[#2463eb] transition-colors">
                 <span className="text-xs text-[#55607a] whitespace-nowrap">Your brand:</span>
                 <div className="flex items-center flex-1 bg-[#f6f8fb] border border-[#e7ebf2] rounded-full px-3 py-1">
                   <span className="text-xs font-mono text-[#2463eb] font-semibold">@</span>
@@ -255,158 +244,9 @@ export default function StartupRoadHomePage() {
               </div>
             </div>
 
-            <AppearBox className="mb-6 sm:mb-7">
-              <FivePagesStudioPreview
-                brand={cleanBrand}
-                selectedIdx={selectedPageIdx}
-                onSelect={setSelectedPageIdx}
-              />
+            <AppearBox>
+              <InteractiveSystemShowcase brand={cleanBrand} />
             </AppearBox>
-
-            {/* MOBILE NATIVE APP SEGMENTED SWITCHER (< lg) */}
-            <div className="lg:hidden">
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white border border-[#e7ebf2] shadow-[0_2px_8px_rgba(10,22,48,0.05)] mb-4">
-                {previewTabs.map((tab, idx) => {
-                  const active = mobilePreviewTab === idx;
-                  return (
-                    <button
-                      key={tab.label}
-                      type="button"
-                      onClick={() => setMobilePreviewTab(idx as 0 | 1 | 2)}
-                      className={`relative py-2 px-2 rounded-xl text-center transition-colors cursor-pointer ${
-                        active ? "text-white" : "text-[#55607a]"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="mobilePreviewPill"
-                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-xl tm-cobalt-gradient shadow-[0_6px_16px_-6px_rgba(36,99,235,0.5)]"
-                        />
-                      )}
-                      <span className="relative z-10 block text-[11.5px] font-semibold leading-tight">
-                        {tab.label}
-                      </span>
-                      <span
-                        className={`relative z-10 block text-[9.5px] font-mono ${
-                          active ? "text-white/85" : "text-[#98a2b8]"
-                        }`}
-                      >
-                        {tab.sub}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={mobilePreviewTab}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="tm-card p-4"
-                >
-                  {mobilePreviewTab === 0 && (
-                    <>
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#15803d]">
-                        02 · Posts + Bio Link = Sales
-                      </span>
-                      <h3 className="text-[16px] font-semibold text-[#0a1630] mt-0.5 mb-1">
-                        Pure Brand Graphics Grid
-                      </h3>
-                      <p className="text-[12.5px] text-[#55607a] mb-4">
-                        Posts show only your brand visuals. Highlights &amp; Bio Link close orders.
-                      </p>
-                      <PostsBioHighlightsMockup brand={cleanBrand} />
-                    </>
-                  )}
-                  {mobilePreviewTab === 1 && (
-                    <>
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
-                        03 · Reels = Viral Traffic
-                      </span>
-                      <h3 className="text-[16px] font-semibold text-[#0a1630] mt-0.5 mb-1">
-                        Brand Template on Every Reel
-                      </h3>
-                      <p className="text-[12.5px] text-[#55607a] mb-4">
-                        Your top brand header &amp; bottom Bio-Link CTA stay on all 500+ reels.
-                      </p>
-                      <BrandedReelTemplateMockup brand={cleanBrand} />
-                    </>
-                  )}
-                  {mobilePreviewTab === 2 && (
-                    <>
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
-                        04 · Comment Promotion
-                      </span>
-                      <h3 className="text-[16px] font-semibold text-[#0a1630] mt-0.5 mb-1">
-                        Brand Promo in Every Comment
-                      </h3>
-                      <p className="text-[12.5px] text-[#55607a] mb-4">
-                        Pinned offers &amp; quick replies route every &quot;Price?&quot; comment to your Bio Link.
-                      </p>
-                      <CommentPromoMockup brand={cleanBrand} />
-                    </>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* DESKTOP 3-COLUMN GRID (UNCHANGED) */}
-            <div className="hidden lg:grid lg:grid-cols-3 gap-5">
-              <AppearBox className="tm-card p-5 flex flex-col justify-between hover:-translate-y-1">
-                <div>
-                  <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#15803d]">
-                    02 · Posts + Bio Link = Sales
-                  </span>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0a1630] mt-1 mb-1">
-                    Pure Brand Graphics Grid
-                  </h3>
-                  <p className="text-[13px] text-[#55607a] leading-relaxed mb-4">
-                    Posts show only your brand visuals. Highlights &amp; Bio Link close orders.
-                  </p>
-                </div>
-                <PostsBioHighlightsMockup brand={cleanBrand} />
-              </AppearBox>
-
-              <AppearBox
-                delay={0.07}
-                className="tm-card p-5 flex flex-col justify-between hover:-translate-y-1"
-              >
-                <div>
-                  <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
-                    03 · Reels = Viral Traffic
-                  </span>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0a1630] mt-1 mb-1">
-                    Brand Template on Every Reel
-                  </h3>
-                  <p className="text-[13px] text-[#55607a] leading-relaxed mb-4">
-                    Your top brand header &amp; bottom Bio-Link CTA stay on all 500+ reels.
-                  </p>
-                </div>
-                <BrandedReelTemplateMockup brand={cleanBrand} />
-              </AppearBox>
-
-              <AppearBox
-                delay={0.14}
-                className="tm-card p-5 flex flex-col justify-between hover:-translate-y-1"
-              >
-                <div>
-                  <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
-                    04 · Comment Promotion
-                  </span>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0a1630] mt-1 mb-1">
-                    Brand Promo in Every Comment
-                  </h3>
-                  <p className="text-[13px] text-[#55607a] leading-relaxed mb-4">
-                    Pinned offers &amp; quick replies route every &quot;Price?&quot; comment to your Bio Link.
-                  </p>
-                </div>
-                <CommentPromoMockup brand={cleanBrand} />
-              </AppearBox>
-            </div>
           </div>
         </section>
 
