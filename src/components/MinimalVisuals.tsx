@@ -174,19 +174,19 @@ export function FivePagesStudioPreview({
       <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#4686fe]/[0.06] blur-3xl pointer-events-none" />
 
       {/* Header Row */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
-          <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#4686fe]">
+          <span className="text-[10.5px] font-mono font-medium uppercase tracking-wider text-[#4686fe]">
             01 · 5 Dedicated Pages
           </span>
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-black mt-1">
+          <h3 className="text-[17px] sm:text-[19px] font-semibold tracking-[-0.02em] text-black mt-1">
             All 5 pages created in <span className="text-[#4686fe]">@{brand}</span>&apos;s name.
           </h3>
         </div>
-        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#15803d] bg-[#f0fdf4] border border-[#bbf7d0] px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+        <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#15803d] bg-[#f0fdf4] border border-[#bbf7d0] px-3 py-1.5 rounded-full self-start sm:self-auto">
           <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a] animate-pulse" />
           <Link2 className="w-3.5 h-3.5" />
-          <span>Your Link in All 5 Bios: wa.me/{brand}</span>
+          <span>Bio Link on All 5 IDs: wa.me/{brand}</span>
         </div>
       </div>
 
@@ -326,7 +326,7 @@ export function FivePagesStudioPreview({
       <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-[#eeeeee]">
         {FIVE_ID_COMBINED_STATS.map((stat) => (
           <div key={stat.label} className="text-left sm:text-center px-2">
-            <div className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-black">
+            <div className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-black">
               {stat.value}
             </div>
             <div className="text-xs font-medium text-black mt-0.5">{stat.label}</div>

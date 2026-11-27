@@ -293,7 +293,7 @@ export const PROCESS_STEPS = [
 export const PRICING_TIERS = [
   {
     name: "Starter Network",
-    price: "₹15,000",
+    price: "₹30,000",
     period: "/ mo",
     expectedReach: "450K+ views",
     description: "For solo founders starting multi-page growth.",
@@ -309,7 +309,7 @@ export const PRICING_TIERS = [
   },
   {
     name: "5-Page Growth Army",
-    price: "₹25,000",
+    price: "₹45,000",
     period: "/ mo",
     badge: "Best Deal",
     expectedReach: "1.8M+ views",
@@ -326,7 +326,7 @@ export const PRICING_TIERS = [
   },
   {
     name: "Enterprise Scale",
-    price: "₹45,000",
+    price: "₹75,000",
     period: "/ mo",
     expectedReach: "4.0M+ views",
     description: "For scaling DSAs, mentors & D2C brands.",

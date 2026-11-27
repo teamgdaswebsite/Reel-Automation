@@ -132,12 +132,12 @@ export function AnimatedCounter({
   }, [isInView, from, to, decimals]);
 
   return (
-    <div ref={ref} className="flex flex-col items-center justify-center text-center px-6 py-2">
-      <div className="flex items-baseline text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-black">
+    <div ref={ref} className="flex flex-col items-center justify-center text-center px-5 py-2">
+      <div className="flex items-baseline text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] text-black">
         <span>{displayValue}</span>
         <span className="text-[#4686fe]">{suffix}</span>
       </div>
-      <span className="text-sm text-[#605f5f] font-medium mt-1.5">{label}</span>
+      <span className="text-xs sm:text-[13px] text-[#666666] font-medium mt-1">{label}</span>
     </div>
   );
 }
