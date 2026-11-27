@@ -49,8 +49,14 @@ export default function StartupRoadHomePage() {
   const [mobileCompareTab, setMobileCompareTab] = useState<"after" | "before">("after");
   const [mobilePlanIdx, setMobilePlanIdx] = useState<number>(1);
   const [brandInput, setBrandInput] = useState("");
+  const [selectedPlan, setSelectedPlan] = useState("5-Page Growth Army (₹45,000/mo)");
   const [deployModal, setDeployModal] = useState(false);
   const [deploySubmitted, setDeploySubmitted] = useState(false);
+
+  const openLaunchModal = (planLabel?: string) => {
+    if (planLabel) setSelectedPlan(planLabel);
+    setDeployModal(true);
+  };
 
   const cleanBrand =
     brandInput
@@ -354,17 +360,15 @@ export default function StartupRoadHomePage() {
                       key={tab}
                       type="button"
                       onClick={() => setMobileCompareTab(tab)}
-                      className={`relative py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                        active ? "text-white" : "text-[#55607a]"
-                      }`}
+                      className={`relative py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${active ? "text-white" : "text-[#55607a]"
+                        }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="mobileComparePill"
                           transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className={`absolute inset-0 rounded-xl ${
-                            tab === "after" ? "tm-cobalt-gradient" : "bg-[#0a1630]"
-                          }`}
+                          className={`absolute inset-0 rounded-xl ${tab === "after" ? "tm-cobalt-gradient" : "bg-[#0a1630]"
+                            }`}
                         />
                       )}
                       <span className="relative z-10">
@@ -526,9 +530,8 @@ export default function StartupRoadHomePage() {
                       key={item.label}
                       type="button"
                       onClick={() => setMobilePlanIdx(idx)}
-                      className={`relative py-2 px-2 rounded-xl text-center transition-colors cursor-pointer ${
-                        active ? "text-white" : "text-[#55607a]"
-                      }`}
+                      className={`relative py-2 px-2 rounded-xl text-center transition-colors cursor-pointer ${active ? "text-white" : "text-[#55607a]"
+                        }`}
                     >
                       {active && (
                         <motion.span
@@ -541,9 +544,8 @@ export default function StartupRoadHomePage() {
                         {item.label}
                       </span>
                       <span
-                        className={`relative z-10 block text-[10px] font-mono ${
-                          active ? "text-white/85" : "text-[#6b7690]"
-                        }`}
+                        className={`relative z-10 block text-[10px] font-mono ${active ? "text-white/85" : "text-[#6b7690]"
+                          }`}
                       >
                         {item.price}
                       </span>
@@ -588,7 +590,9 @@ export default function StartupRoadHomePage() {
                         </p>
                         <LuneraButton
                           variant="white"
-                          onClick={() => setDeployModal(true)}
+                          onClick={() =>
+                            openLaunchModal(`${activeMobileTier.name} (${activeMobileTier.price}/mo)`)
+                          }
                           className="w-full mb-5 py-2.5 text-[13px]"
                         >
                           {activeMobileTier.cta}
@@ -628,7 +632,10 @@ export default function StartupRoadHomePage() {
                         onClick={
                           activeMobileTier.cta === "Contact Sales"
                             ? undefined
-                            : () => setDeployModal(true)
+                            : () =>
+                                openLaunchModal(
+                                  `${activeMobileTier.name} (${activeMobileTier.price}/mo)`
+                                )
                         }
                         className="w-full mb-5 py-2.5 text-[13px]"
                       >
@@ -688,7 +695,7 @@ export default function StartupRoadHomePage() {
 
                         <LuneraButton
                           variant="white"
-                          onClick={() => setDeployModal(true)}
+                          onClick={() => openLaunchModal(`${tier.name} (${tier.price}/mo)`)}
                           className="w-full mb-5 py-2.5 text-[13px]"
                         >
                           {tier.cta}
@@ -736,7 +743,11 @@ export default function StartupRoadHomePage() {
                       <LuneraButton
                         variant={tier.cta === "Contact Sales" ? "outline" : "primary"}
                         href={tier.cta === "Contact Sales" ? "/contact" : undefined}
-                        onClick={tier.cta === "Contact Sales" ? undefined : () => setDeployModal(true)}
+                        onClick={
+                          tier.cta === "Contact Sales"
+                            ? undefined
+                            : () => openLaunchModal(`${tier.name} (${tier.price}/mo)`)
+                        }
                         className="w-full mb-5 py-2.5 text-[13px]"
                       >
                         {tier.cta}
@@ -840,11 +851,10 @@ export default function StartupRoadHomePage() {
                   return (
                     <div
                       key={idx}
-                      className={`rounded-[18px] bg-white border transition-all overflow-hidden ${
-                        isOpen
-                          ? "border-[#93b7ff] shadow-[0_6px_22px_-12px_rgba(36,99,235,0.18)]"
-                          : "border-[#e7ebf2] hover:border-[#cfd9ea]"
-                      }`}
+                      className={`rounded-[18px] bg-white border transition-all overflow-hidden ${isOpen
+                        ? "border-[#93b7ff] shadow-[0_6px_22px_-12px_rgba(36,99,235,0.18)]"
+                        : "border-[#e7ebf2] hover:border-[#cfd9ea]"
+                        }`}
                     >
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
@@ -1028,6 +1038,20 @@ export default function StartupRoadHomePage() {
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-[#55607a] mb-1">
+                      Selected Plan
+                    </label>
+                    <select
+                      value={selectedPlan}
+                      onChange={(e) => setSelectedPlan(e.target.value)}
+                      className="w-full bg-[#f6f8fb] border border-[#e7ebf2] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2463eb]"
+                    >
+                      <option>Starter Network (₹30,000/mo)</option>
+                      <option>5-Page Growth Army (₹45,000/mo)</option>
+                      <option>Enterprise Scale (₹75,000/mo)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#55607a] mb-1">
                       WhatsApp Number
                     </label>
                     <input
@@ -1042,23 +1066,36 @@ export default function StartupRoadHomePage() {
                   </LuneraButton>
                 </form>
               ) : (
-                <div className="text-center py-6">
+                <div className="text-center py-5">
                   <div className="w-11 h-11 rounded-full bg-[#e8f7ee] text-[#16a34a] flex items-center justify-center mx-auto mb-3">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <h4 className="text-base font-semibold text-[#0a1630] mb-1">Blueprint Queued</h4>
                   <p className="text-xs sm:text-sm text-[#55607a] mb-5">
-                    We&apos;ll send your research &amp; 5-ID plan for <strong>@{cleanBrand}</strong> on WhatsApp within 2 hours.
+                    We&apos;ll send your <strong>{selectedPlan}</strong> research &amp; 5-ID plan for{" "}
+                    <strong>@{cleanBrand}</strong> on WhatsApp within 2 hours.
                   </p>
-                  <LuneraButton
-                    variant="outline"
-                    onClick={() => {
-                      setDeployModal(false);
-                      setDeploySubmitted(false);
-                    }}
-                  >
-                    Done
-                  </LuneraButton>
+                  <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <LuneraButton
+                      variant="blue"
+                      href={`https://wa.me/${LUNERA_ASSETS.whatsappNumber}?text=${encodeURIComponent(
+                        `Hi StartupRoad AI! I want the 5-page blueprint for @${cleanBrand} (${selectedPlan}).`
+                      )}`}
+                      className="text-xs px-5 py-2.5"
+                    >
+                      Chat on WhatsApp Now
+                    </LuneraButton>
+                    <LuneraButton
+                      variant="outline"
+                      onClick={() => {
+                        setDeployModal(false);
+                        setDeploySubmitted(false);
+                      }}
+                      className="text-xs px-5 py-2.5"
+                    >
+                      Done
+                    </LuneraButton>
+                  </div>
                 </div>
               )}
             </motion.div>

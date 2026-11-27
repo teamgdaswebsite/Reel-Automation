@@ -1,59 +1,58 @@
 import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { SectionTag } from "@/components/ui/MotionPrimitives";
 
 export default function PrivacyPolicyPage() {
   const sections = [
     {
       title: "1. Information We Collect",
       items: [
-        "Brand & Onboarding Information: When you request a 5-Domain blueprint, we collect your brand name, niche vertical, WhatsApp contact number, and official Meta Page credentials.",
-        "Analytics & Performance Data: We log reel impressions, queue buffer health, and UTM click events per domain to report ROI.",
+        "Brand & Onboarding Details: When you request a 5-page blueprint, we collect your brand name, business niche, WhatsApp contact number, and target Bio Link.",
+        "Performance Analytics: We track reach, pinned comment engagement, and Bio Link clicks across your 5 branded pages to optimize weekly growth.",
       ],
     },
     {
       title: "2. How We Use Your Information",
       items: [
-        "To provision and operate your 5 dedicated Instagram domain accounts safely.",
-        "To configure custom brand overlay templates, Gemini AI prompts, and story stickers.",
-        "To maintain 5-Layer Meta Iron Shield compliance and circuit-breaker safety.",
+        "To perform deep niche & competitor research tailored to your buyers.",
+        "To set up and manage your 5 branded Instagram pages, pure brand graphic Posts, Highlights, Reel Templates, and comment promos.",
+        "To run pre-post quality/safety checks and post-live performance monitoring.",
       ],
     },
     {
       title: "3. Account Ownership & Confidentiality",
       items: [
-        "We never share your proprietary brand kits, customer lists, or API tokens with third parties.",
-        "You retain 100% permanent ownership of all 5 Instagram accounts created for your business.",
+        "We never share your brand assets, customer lists, or credentials with third parties.",
+        "You retain 100% permanent ownership of all 5 Instagram accounts created in your brand name.",
       ],
     },
     {
       title: "4. Contact Information",
-      items: [
-        "For privacy or onboarding inquiries, contact hello@startuproad.ai.",
-      ],
+      items: ["For privacy or onboarding questions, email hello@startuproad.ai."],
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col">
+    <div className="min-h-screen bg-white text-[#0a1630] flex flex-col">
       <Navbar />
 
-      <main className="flex-1 py-16 sm:py-24">
+      <main className="flex-1 py-12 sm:py-16">
         <div className="lunera-container max-w-3xl">
-          <SectionTag>Legal</SectionTag>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-black mt-4 mb-3">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
+            Legal
+          </span>
+          <h1 className="text-[28px] sm:text-[38px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-2 mb-2">
             Privacy Policy
           </h1>
-          <p className="text-xs font-mono text-[#999999] pb-8 border-b border-[#eeeeee] mb-10">
-            StartupRoad AI • Version 1.0 | Last Updated: Nov 2026
+          <p className="text-xs font-mono text-[#6b7690] pb-6 border-b border-[#e7ebf2] mb-8">
+            StartupRoad AI · Last Updated: Nov 2026
           </p>
 
-          <div className="space-y-8">
+          <div className="space-y-7">
             {sections.map((s) => (
               <section key={s.title}>
-                <h3 className="text-xl font-semibold text-black mb-3">{s.title}</h3>
-                <ul className="space-y-2.5 text-sm text-[#605f5f] leading-relaxed">
+                <h3 className="text-lg font-semibold text-[#0a1630] mb-2">{s.title}</h3>
+                <ul className="space-y-2 text-sm text-[#55607a] leading-relaxed">
                   {s.items.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}

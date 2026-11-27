@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
@@ -9,7 +9,6 @@ import {
   MessageCircle,
   Send,
   Pin,
-  CheckCircle2,
   Star,
   Tag,
   BookOpen,
@@ -33,6 +32,8 @@ const REAL_POST_PHOTOS = [
   { img: "/images/real-reel-founder.jpg", badge: "OFFICIAL" },
   { img: "/images/real-post-5.jpg", badge: "LIMITED" },
 ];
+
+const AUTO_CYCLE_MS = 5200;
 
 function getBrandInitials(brand: string) {
   const clean = brand.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
@@ -93,63 +94,60 @@ export function HeroVideoPoster({ brand }: { brand: string }) {
 }
 
 /**
- * STAGE VIEW 01 (Compact): Clean 5 Branded Accounts → 1 Shared Bio Link
+ * STAGE VIEW 01: Clean 5 Branded Accounts → 1 Shared Bio Link
  */
 function StageFivePages({ brand }: { brand: string }) {
   const initials = getBrandInitials(brand);
 
   return (
-    <div className="w-full max-w-[380px] mx-auto flex flex-col items-center">
-      <div className="w-full bg-white rounded-[20px] border border-[#e7ebf2] shadow-[0_18px_40px_-22px_rgba(10,22,48,0.2)] overflow-hidden">
+    <div className="w-full max-w-[375px] mx-auto flex flex-col items-center">
+      <div className="w-full bg-white rounded-[18px] border border-[#e7ebf2] shadow-[0_18px_40px_-22px_rgba(10,22,48,0.2)] overflow-hidden">
         <div className="px-3.5 py-2 border-b border-[#f1f5f9] flex items-center justify-between bg-[#f8faff]">
           <div className="flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5 text-[#2463eb]" />
             <span className="text-[11px] font-semibold text-[#0a1630]">
-              Your 5 Branded Accounts
+              5 Accounts In Your Name
             </span>
           </div>
-          <span className="text-[9.5px] font-mono font-semibold text-[#2463eb] bg-[#eaf1ff] px-2 py-0.5 rounded-full">
+          <span className="text-[9px] font-mono font-semibold text-[#2463eb] bg-[#eaf1ff] px-2 py-0.5 rounded-full">
             100% Owned
           </span>
         </div>
 
         <div className="divide-y divide-[#f3f5f8]">
           {FIVE_PAGES.map((page, idx) => (
-            <motion.div
+            <div
               key={page.number}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.2, delay: idx * 0.04 }}
-              className="px-3.5 py-1.5 flex items-center justify-between gap-2 hover:bg-[#f8faff] transition-colors"
+              className="px-3.5 py-1.5 flex items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#0a1630] to-[#2463eb] text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">
-                  {initials}
-                </div>
+                <img
+                  src={REAL_POST_PHOTOS[idx % REAL_POST_PHOTOS.length].img}
+                  alt={page.role}
+                  className="w-6 h-6 rounded-full object-cover border border-[#dce7ff] flex-shrink-0"
+                />
                 <div className="flex items-center gap-1 min-w-0">
-                  <span className="text-[12px] font-semibold text-[#0a1630] truncate">
+                  <span className="text-[11.5px] font-semibold text-[#0a1630] truncate">
                     @{brand}
                     {page.suffix}
                   </span>
                   <BadgeCheck className="w-3 h-3 text-[#2463eb] flex-shrink-0" />
                 </div>
               </div>
-              <span className="text-[10px] text-[#55607a] font-medium whitespace-nowrap flex-shrink-0">
+              <span className="text-[9.5px] text-[#55607a] font-medium whitespace-nowrap flex-shrink-0">
                 {page.monthlyVolume}
               </span>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
 
-      {/* Compact Connector Arrow */}
       <div className="flex flex-col items-center my-1.5 text-[#2463eb]">
         <div className="w-5 h-5 rounded-full bg-white border border-[#bfd4ff] flex items-center justify-center shadow-2xs">
           <ArrowDown className="w-3 h-3" />
         </div>
       </div>
 
-      {/* Shared Bio Link + Combined Monthly Output Bar */}
       <div className="w-full bg-[#0a1630] text-white rounded-[16px] px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-[0_14px_30px_-16px_rgba(10,22,48,0.45)]">
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-7 h-7 rounded-full bg-[#16a34a] flex items-center justify-center flex-shrink-0">
@@ -157,7 +155,7 @@ function StageFivePages({ brand }: { brand: string }) {
           </div>
           <div className="text-left min-w-0">
             <span className="text-[9px] font-mono text-[#a0fab8] block leading-none mb-0.5">
-              BIO LINK ON ALL 5 IDs
+              YOUR BIO LINK ON ALL 5 IDs
             </span>
             <span className="text-[12px] font-semibold text-white truncate block leading-tight">
               wa.me/{brand}
@@ -165,7 +163,7 @@ function StageFivePages({ brand }: { brand: string }) {
           </div>
         </div>
         <div className="text-right flex-shrink-0 leading-tight">
-          <span className="text-[11.5px] font-semibold text-white block">500+ Reels</span>
+          <span className="text-[11px] font-semibold text-white block">500+ Reels</span>
           <span className="text-[9.5px] text-[#a9cbff] block">+ 45 Brand Posts</span>
         </div>
       </div>
@@ -174,7 +172,7 @@ function StageFivePages({ brand }: { brand: string }) {
 }
 
 /**
- * STAGE VIEW 02 (Compact): Focused 9:16 Branded Reel + Precision Callouts
+ * STAGE VIEW 02: Compact 9:16 Branded Reel + Precision Callouts
  */
 function StageBrandedReel({ brand }: { brand: string }) {
   const initials = getBrandInitials(brand);
@@ -182,23 +180,23 @@ function StageBrandedReel({ brand }: { brand: string }) {
   return (
     <div className="w-full flex items-center justify-center">
       <div className="relative flex items-center justify-center">
-        <div className="hidden xl:flex items-center gap-2 absolute -left-44 top-5 z-20">
+        <div className="hidden xl:flex items-center gap-2 absolute -left-40 top-5 z-20">
           <div className="bg-white border border-[#dce7ff] rounded-xl px-2.5 py-1.5 shadow-sm text-left">
-            <span className="text-[9.5px] font-mono font-bold text-[#2463eb] block">TOP FRAME</span>
-            <span className="text-[11px] font-semibold text-[#0a1630]">Your Brand Header</span>
+            <span className="text-[9px] font-mono font-bold text-[#2463eb] block">TOP FRAME</span>
+            <span className="text-[10.5px] font-semibold text-[#0a1630]">Brand Header</span>
           </div>
-          <div className="w-5 h-[1.5px] bg-[#2463eb]/50" />
+          <div className="w-4 h-[1.5px] bg-[#2463eb]/50" />
         </div>
 
-        <div className="hidden xl:flex items-center gap-2 absolute -right-44 bottom-5 z-20">
-          <div className="w-5 h-[1.5px] bg-[#16a34a]/50" />
+        <div className="hidden xl:flex items-center gap-2 absolute -right-40 bottom-5 z-20">
+          <div className="w-4 h-[1.5px] bg-[#16a34a]/50" />
           <div className="bg-white border border-[#bbf7d0] rounded-xl px-2.5 py-1.5 shadow-sm text-left">
-            <span className="text-[9.5px] font-mono font-bold text-[#16a34a] block">BOTTOM CTA</span>
-            <span className="text-[11px] font-semibold text-[#0a1630]">Bio Link On Every Reel</span>
+            <span className="text-[9px] font-mono font-bold text-[#16a34a] block">BOTTOM CTA</span>
+            <span className="text-[10.5px] font-semibold text-[#0a1630]">Bio Link CTA</span>
           </div>
         </div>
 
-        <div className="w-[200px] sm:w-[214px] aspect-[9/14.2] bg-[#0a1630] rounded-[24px] border-[3px] border-white shadow-[0_22px_45px_-20px_rgba(10,22,48,0.38)] overflow-hidden flex flex-col justify-between relative">
+        <div className="w-[196px] sm:w-[208px] aspect-[9/14] bg-[#0a1630] rounded-[24px] border-[3px] border-white shadow-[0_22px_45px_-20px_rgba(10,22,48,0.38)] overflow-hidden flex flex-col justify-between relative">
           <div className="relative z-10 tm-cobalt-gradient px-3 py-2 flex items-center justify-between">
             <div className="flex items-center gap-1.5 min-w-0">
               <div className="w-5 h-5 rounded-full bg-white text-[#2463eb] text-[8.5px] font-bold flex items-center justify-center flex-shrink-0">
@@ -208,7 +206,7 @@ function StageBrandedReel({ brand }: { brand: string }) {
                 <div className="text-[9.5px] font-semibold text-white truncate">
                   @{brand}.official
                 </div>
-                <div className="text-[7.5px] text-white/90 font-mono leading-none">
+                <div className="text-[7px] text-white/90 font-mono leading-none">
                   BRAND TEMPLATE
                 </div>
               </div>
@@ -221,12 +219,12 @@ function StageBrandedReel({ brand }: { brand: string }) {
           <div className="relative z-10 h-[2px] w-full bg-white/20 overflow-hidden">
             <motion.div
               animate={{ x: ["-100%", "0%"] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 5.2, repeat: Infinity, ease: "linear" }}
               className="h-full w-full bg-white"
             />
           </div>
 
-          <div className="relative flex-1 flex flex-col items-center justify-end pb-4 px-2.5 text-center overflow-hidden">
+          <div className="relative flex-1 flex flex-col items-center justify-end pb-3.5 px-2.5 text-center overflow-hidden">
             <img
               src="/images/real-reel-founder.jpg"
               alt="Branded Instagram Reel Frame"
@@ -234,14 +232,14 @@ function StageBrandedReel({ brand }: { brand: string }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a1630]/85 via-[#0a1630]/15 to-transparent" />
 
-            <div className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0a1630]/65 border border-white/25 text-[8.5px] font-medium text-white backdrop-blur-sm">
+            <div className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0a1630]/65 border border-white/25 text-[8.5px] font-medium text-white backdrop-blur-sm">
               <Sparkles className="w-2.5 h-2.5 text-[#a9cbff]" />
               <span>124K Views</span>
             </div>
 
             <div className="relative z-10 pr-6 w-full">
-              <div className="bg-[#0a1630]/82 backdrop-blur-sm border border-white/20 rounded-xl px-2.5 py-1.5">
-                <p className="text-[10px] font-semibold text-white leading-snug">
+              <div className="bg-[#0a1630]/82 backdrop-blur-sm border border-white/20 rounded-xl px-2 py-1.5">
+                <p className="text-[9.5px] font-semibold text-white leading-snug">
                   3 Mistakes Costing You Daily Buyers
                 </p>
               </div>
@@ -277,14 +275,14 @@ function StageBrandedReel({ brand }: { brand: string }) {
 }
 
 /**
- * STAGE VIEW 03 (Compact): Focused Comments Brand Promotion Drawer
+ * STAGE VIEW 03: Compact Comments Brand Promotion Drawer
  */
 function StageCommentPromo({ brand }: { brand: string }) {
   const initials = getBrandInitials(brand);
 
   return (
-    <div className="w-full max-w-[310px] mx-auto bg-white rounded-[22px] border border-[#e7ebf2] shadow-[0_20px_45px_-22px_rgba(10,22,48,0.22)] overflow-hidden">
-      <div className="relative h-11 overflow-hidden flex items-center justify-between px-3.5 text-white text-[10px]">
+    <div className="w-full max-w-[305px] mx-auto bg-white rounded-[20px] border border-[#e7ebf2] shadow-[0_20px_45px_-22px_rgba(10,22,48,0.22)] overflow-hidden">
+      <div className="relative h-10 overflow-hidden flex items-center justify-between px-3.5 text-white text-[10px]">
         <img
           src="/images/real-comment-bg.jpg"
           alt="Reel preview"
@@ -368,7 +366,7 @@ function StageCommentPromo({ brand }: { brand: string }) {
 }
 
 /**
- * STAGE VIEW 04 (Compact): Focused Sales Profile (Bio Link + Highlights + Brand Posts Grid)
+ * STAGE VIEW 04: Compact Sales Profile (Bio Link + Highlights + Brand Posts Grid)
  */
 function StagePostsProfile({ brand }: { brand: string }) {
   const initials = getBrandInitials(brand);
@@ -380,39 +378,39 @@ function StagePostsProfile({ brand }: { brand: string }) {
   ];
 
   return (
-    <div className="w-full max-w-[285px] mx-auto bg-white rounded-[22px] border border-[#e7ebf2] shadow-[0_20px_45px_-22px_rgba(10,22,48,0.22)] overflow-hidden">
+    <div className="w-full max-w-[280px] mx-auto bg-white rounded-[20px] border border-[#e7ebf2] shadow-[0_20px_45px_-22px_rgba(10,22,48,0.22)] overflow-hidden">
       <div className="px-3.5 py-2 flex items-center justify-between border-b border-[#f3f5f8]">
         <div className="flex items-center gap-1">
           <span className="text-[11px] font-semibold text-[#0a1630]">@{brand}.official</span>
           <BadgeCheck className="w-3.5 h-3.5 text-[#2463eb]" />
         </div>
-        <span className="text-[9px] font-mono text-[#15803d] bg-[#e8f7ee] px-2 py-0.5 rounded-full font-semibold">
+        <span className="text-[8.5px] font-mono text-[#15803d] bg-[#e8f7ee] px-2 py-0.5 rounded-full font-semibold">
           SALES PROFILE
         </span>
       </div>
 
       <div className="p-3">
-        <div className="flex items-center gap-2.5 mb-2.5">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#0a1630] to-[#2463eb] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0">
+        <div className="flex items-center gap-2.5 mb-2">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#0a1630] to-[#2463eb] text-white font-bold text-[10.5px] flex items-center justify-center flex-shrink-0">
             {initials}
           </div>
           <div className="flex-1 grid grid-cols-3 text-center">
             <div>
-              <div className="text-[11.5px] font-semibold text-[#0a1630]">9</div>
+              <div className="text-[11px] font-semibold text-[#0a1630]">9</div>
               <div className="text-[8.5px] text-[#55607a]">Posts</div>
             </div>
             <div>
-              <div className="text-[11.5px] font-semibold text-[#0a1630]">42K</div>
+              <div className="text-[11px] font-semibold text-[#0a1630]">42K</div>
               <div className="text-[8.5px] text-[#55607a]">Followers</div>
             </div>
             <div>
-              <div className="text-[11.5px] font-semibold text-[#0a1630]">100+</div>
+              <div className="text-[11px] font-semibold text-[#0a1630]">100+</div>
               <div className="text-[8.5px] text-[#55607a]">Reels</div>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-1.5 bg-[#e8f7ee] border border-[#bbf7d0] rounded-xl px-2.5 py-1.5 mb-2.5">
+        <div className="flex items-center justify-between gap-1.5 bg-[#e8f7ee] border border-[#bbf7d0] rounded-xl px-2.5 py-1.5 mb-2">
           <div className="flex items-center gap-1.5 min-w-0">
             <Link2 className="w-3 h-3 text-[#16a34a] flex-shrink-0" />
             <span className="text-[10.5px] font-semibold text-[#15803d] truncate">
@@ -424,13 +422,13 @@ function StagePostsProfile({ brand }: { brand: string }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-4 gap-1.5 mb-2.5">
+        <div className="grid grid-cols-4 gap-1.5 mb-2">
           {highlights.map(({ label, Icon }) => (
             <div key={label} className="flex flex-col items-center gap-0.5">
-              <div className="w-8 h-8 rounded-full border border-[#2463eb]/35 bg-[#eaf1ff]/60 flex items-center justify-center text-[#2463eb]">
-                <Icon className="w-3.5 h-3.5" />
+              <div className="w-7.5 h-7.5 rounded-full border border-[#2463eb]/35 bg-[#eaf1ff]/60 flex items-center justify-center text-[#2463eb]">
+                <Icon className="w-3 h-3" />
               </div>
-              <span className="text-[8.5px] font-medium text-[#55607a]">{label}</span>
+              <span className="text-[8px] font-medium text-[#55607a]">{label}</span>
             </div>
           ))}
         </div>
@@ -444,7 +442,6 @@ function StagePostsProfile({ brand }: { brand: string }) {
           </div>
         </div>
 
-        {/* Crisp 3x2 Above-the-Fold Brand Graphics Grid */}
         <div className="grid grid-cols-3 gap-1">
           {REAL_POST_PHOTOS.map((p, idx) => (
             <div
@@ -468,40 +465,62 @@ const SYSTEM_STEPS = [
   {
     num: "01",
     tab: "5 Pages",
+    outcome: "100% Owned By You",
     title: "5 pages built in your name",
     line: "All 5 IDs carry your brand name & shared Bio Link.",
   },
   {
     num: "02",
     tab: "Brand Reel",
+    outcome: "Viral Traffic Engine",
     title: "Brand template on every Reel",
     line: "500+ reels/mo with your top logo & bottom Bio CTA.",
   },
   {
     num: "03",
     tab: "Comments",
+    outcome: "Zero Missed Leads",
     title: "Brand promo in every comment",
     line: "Pinned offer & instant replies answer every 'Price?'.",
   },
   {
     num: "04",
     tab: "Posts & Bio",
+    outcome: "Direct WhatsApp Sales",
     title: "Brand posts & link close sales",
     line: "Clean brand grid, Highlights & Bio Link convert buyers.",
   },
 ] as const;
 
 /**
- * COMPACT, SINGLE-SCREEN 4-STEP INTERACTIVE SYSTEM SHOWCASE
+ * COMPACT, AUTO-ADVANCING (PAUSE ON INTERACTION) 4-STEP INTERACTIVE SYSTEM SHOWCASE
  */
 export function InteractiveSystemShowcase({ brand }: { brand: string }) {
   const [activeStep, setActiveStep] = useState<number>(0);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
-  const goPrev = () => setActiveStep((prev) => (prev === 0 ? 3 : prev - 1));
-  const goNext = () => setActiveStep((prev) => (prev === 3 ? 0 : prev + 1));
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % SYSTEM_STEPS.length);
+    }, AUTO_CYCLE_MS);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const handleSelect = (idx: number) => {
+    setActiveStep(idx);
+    setIsPaused(true);
+  };
+
+  const goPrev = () => handleSelect(activeStep === 0 ? 3 : activeStep - 1);
+  const goNext = () => handleSelect(activeStep === 3 ? 0 : activeStep + 1);
 
   return (
-    <div className="bg-white border border-[#e7ebf2] rounded-[24px] sm:rounded-[28px] shadow-[0_18px_45px_-28px_rgba(10,22,48,0.16)] overflow-hidden">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="bg-white border border-[#e7ebf2] rounded-[24px] sm:rounded-[28px] shadow-[0_18px_45px_-28px_rgba(10,22,48,0.16)] overflow-hidden"
+    >
       {/* MOBILE COMPACT 4-STEP PILL BAR (< lg) */}
       <div className="lg:hidden p-2.5 bg-[#f6f8fb] border-b border-[#e7ebf2]">
         <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-white border border-[#e7ebf2]">
@@ -511,7 +530,7 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
               <button
                 key={s.num}
                 type="button"
-                onClick={() => setActiveStep(idx)}
+                onClick={() => handleSelect(idx)}
                 className={`relative py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer ${
                   active ? "text-white" : "text-[#55607a]"
                 }`}
@@ -534,8 +553,8 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
 
       {/* COMPACT 2-COLUMN SPLIT STAGE */}
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        {/* LEFT COLUMN (Desktop: Compact 4-Step Selector) */}
-        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between p-5 border-r border-[#e7ebf2] bg-white">
+        {/* LEFT COLUMN (Desktop: Compact Timeline 4-Step Selector with Live Progress Bar) */}
+        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between p-4 sm:p-5 border-r border-[#e7ebf2] bg-white">
           <div className="space-y-1.5">
             {SYSTEM_STEPS.map((step, idx) => {
               const active = activeStep === idx;
@@ -543,10 +562,10 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
                 <button
                   key={step.num}
                   type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={`w-full text-left rounded-[16px] px-3.5 py-3 border transition-all cursor-pointer ${
+                  onClick={() => handleSelect(idx)}
+                  className={`relative overflow-hidden w-full text-left rounded-[15px] px-3.5 py-2.5 border transition-all cursor-pointer ${
                     active
-                      ? "bg-[#f4f8ff] border-[#2463eb]/45 shadow-[0_8px_22px_-16px_rgba(36,99,235,0.35)]"
+                      ? "bg-[#f4f8ff] border-[#2463eb]/45 shadow-[0_8px_20px_-16px_rgba(36,99,235,0.35)]"
                       : "bg-white border-transparent hover:bg-[#f8faff] hover:border-[#e7ebf2]"
                   }`}
                 >
@@ -560,8 +579,8 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
                     >
                       {step.num}
                     </span>
-                    <div>
-                      <h3 className="text-[14px] font-semibold text-[#0a1630] leading-snug">
+                    <div className="min-w-0">
+                      <h3 className="text-[13.5px] font-semibold text-[#0a1630] leading-snug">
                         {step.title}
                       </h3>
                       <p className="text-[11.5px] text-[#55607a] leading-snug mt-0.5">
@@ -569,14 +588,25 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
                       </p>
                     </div>
                   </div>
+
+                  {/* Subtle live progress bar when auto-playing */}
+                  {active && !isPaused && (
+                    <motion.div
+                      key={`prog-${activeStep}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2463eb] origin-left"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#f1f5f9]">
+          <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-[#f1f5f9]">
             <span className="text-[11px] font-mono text-[#55607a]">
-              Step 0{activeStep + 1} / 04
+              Step 0{activeStep + 1} / 04 · {isPaused ? "Interactive" : "Auto-preview"}
             </span>
             <div className="flex items-center gap-1.5">
               <button
@@ -600,12 +630,18 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
         </div>
 
         {/* RIGHT COLUMN: COMPACT, RAZOR-SHARP VISUAL STAGE */}
-        <div className="lg:col-span-7 relative px-4 py-5 sm:px-6 sm:py-6 flex flex-col items-center justify-center min-h-[345px] sm:min-h-[375px] bg-gradient-to-br from-[#eaf1ff]/80 via-[#f6f9ff] to-[#ffffff] overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-[#2463eb]/[0.08] blur-3xl pointer-events-none" />
+        <div className="lg:col-span-7 relative px-4 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center min-h-[325px] sm:min-h-[355px] bg-gradient-to-br from-[#eaf1ff]/80 via-[#f6f9ff] to-[#ffffff] overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#2463eb]/[0.08] blur-3xl pointer-events-none" />
+
+          {/* Outcome Clarity Badge (Desktop top-right) */}
+          <span className="hidden sm:inline-flex items-center gap-1.5 absolute top-3.5 right-4 z-20 px-2.5 py-1 rounded-full bg-white/90 border border-[#dce7ff] text-[10px] font-mono font-semibold text-[#2463eb] shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />
+            <span>{SYSTEM_STEPS[activeStep].outcome}</span>
+          </span>
 
           {/* Mobile 1-Line Caption */}
-          <div className="lg:hidden text-center mb-3.5 max-w-xs">
-            <h3 className="text-[15px] font-semibold text-[#0a1630]">
+          <div className="lg:hidden text-center mb-3 max-w-xs">
+            <h3 className="text-[14.5px] font-semibold text-[#0a1630]">
               {SYSTEM_STEPS[activeStep].title}
             </h3>
             <p className="text-[11.5px] text-[#55607a] mt-0.5">
@@ -630,7 +666,7 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
           </AnimatePresence>
 
           {/* Compact Mobile Prev/Next Row */}
-          <div className="lg:hidden flex items-center justify-between w-full max-w-[290px] mt-4 pt-2.5 border-t border-[#dce7ff]/70">
+          <div className="lg:hidden flex items-center justify-between w-full max-w-[285px] mt-3.5 pt-2.5 border-t border-[#dce7ff]/70">
             <button
               type="button"
               onClick={goPrev}
@@ -645,7 +681,7 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
                   key={s.num}
                   type="button"
                   aria-label={`Go to step ${i + 1}`}
-                  onClick={() => setActiveStep(i)}
+                  onClick={() => handleSelect(i)}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     activeStep === i ? "w-5 bg-[#2463eb]" : "w-1.5 bg-[#bfd4ff]"
                   }`}
@@ -673,7 +709,7 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
               idx >= 2 ? "border-t lg:border-t-0 border-[#e7ebf2]" : ""
             }`}
           >
-            <span className="text-[14px] sm:text-[15px] font-semibold tracking-[-0.02em] text-[#0a1630]">
+            <span className="text-[13.5px] sm:text-[14.5px] font-semibold tracking-[-0.02em] text-[#0a1630]">
               {stat.value}
             </span>
             <span className="text-[11px] text-[#55607a] font-medium truncate">

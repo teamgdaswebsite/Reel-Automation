@@ -1,18 +1,13 @@
 export const LUNERA_ASSETS = {
-  heroSkyBg:
-    "https://framerusercontent.com/images/Yx0Pz1GXYHNpQKHjvXJ1NjjNCaU.png?scale-down-to=2048&width=2400&height=1600",
-  storyCartoonPhone: "/images/cartoon-story-phone.jpg",
-  visual5Pages: "/images/visual-5-branded-pages.jpg",
-  visualPostsBio: "/images/visual-posts-bio-highlights.jpg",
-  visualReelTemplate: "/images/visual-branded-reel-template.jpg",
-  visualCommentPromo: "/images/visual-comment-brand-promo.jpg",
+  heroSkyBg: "/images/tidemark-sky.jpg",
   // Replace this YouTube Video ID with your own walkthrough video ID anytime:
   heroYouTubeId: "M7lc1UVf-VE",
+  whatsappNumber: "919876543210",
   avatars: [
-    "https://framerusercontent.com/images/F7jTygFOl6jyyaVIUj2INGsM0qw.png?scale-down-to=512&width=1200&height=1200",
-    "https://framerusercontent.com/images/4TmSrJCJHuEEY04elzA6KYDiaSA.png?scale-down-to=512&width=1200&height=1200",
-    "https://framerusercontent.com/images/jz6BDhx2KT1f30lh8rGYsW9Fo.png?scale-down-to=1024&width=900&height=1200",
-    "https://framerusercontent.com/images/USUEObF0JUZGvWprdX8VTUWdTo.png?scale-down-to=512&width=1200&height=1200",
+    "/images/real-avatar-1.jpg",
+    "/images/real-reel-founder.jpg",
+    "/images/real-avatar-2.jpg",
+    "/images/real-process-1.jpg",
   ],
 };
 
@@ -29,52 +24,6 @@ export const FIVE_ID_COMBINED_STATS = [
   { value: "500+", label: "Reels / Month", sub: "100+ × 5 IDs → Traffic" },
   { value: "45+", label: "Brand Posts", sub: "9 × 5 IDs → Branding" },
   { value: "500+", label: "Comment Promos", sub: "Pinned on every Reel" },
-];
-
-export const VISUAL_SHOWCASE_CARDS = [
-  {
-    id: "posts-bio-highlights",
-    step: "02 • BRANDING → SALES",
-    title: "Branded Posts + Bio Link = Sales",
-    subtitle: "Clean brand graphics in Posts. Highlights & Bio Link close orders.",
-    image: "/images/visual-posts-bio-highlights.jpg",
-    highlights: [
-      "100% Brand Graphics Grid",
-      "Clickable Bio Link on Top",
-      "Reviews, Offers & Order Highlights",
-    ],
-  },
-  {
-    id: "branded-reel-template",
-    step: "03 • REELS = TRAFFIC",
-    title: "Brand Template on Every Reel",
-    subtitle: "Reels pull viral traffic while keeping your logo & CTA on screen.",
-    image: "/images/visual-branded-reel-template.jpg",
-    highlights: [
-      "Top Brand Name Header",
-      "Bottom Bio-Link CTA Bar",
-      "500+ Reels/Mo Across 5 IDs",
-    ],
-  },
-  {
-    id: "comment-brand-promo",
-    step: "04 • COMMENT PROMOS",
-    title: "Brand Promo in Every Comment",
-    subtitle: "Pinned offers & instant replies guide buyers straight to your Bio Link.",
-    image: "/images/visual-comment-brand-promo.jpg",
-    highlights: [
-      "Pinned Brand Promo on Top",
-      "Quick 'Price?' & 'Link?' Replies",
-      "Zero Missed Buyer Leads",
-    ],
-  },
-];
-
-export const TRAFFIC_TO_SALE_FLOW = [
-  { step: "01", role: "TRAFFIC", title: "Branded Reels", desc: "500+ templated reels pull daily views.", accent: "blue" },
-  { step: "02", role: "PROMO", title: "Comment Promos", desc: "Pinned offers direct viewers to Bio.", accent: "blue" },
-  { step: "03", role: "TRUST", title: "Posts & Highlights", desc: "45+ brand graphics build instant trust.", accent: "green" },
-  { step: "04", role: "SALE", title: "Your Bio Link", desc: "Buyers tap straight to WhatsApp / Store.", accent: "green" },
 ];
 
 export const BEFORE_AFTER_STORY = {
@@ -96,31 +45,6 @@ export const BEFORE_AFTER_STORY = {
   ],
 };
 
-export const BUYER_JOURNEY_LAYERS = [
-  {
-    step: "01",
-    title: "Reels Bring Traffic",
-    description: "500+ templated reels reach lakhs of new buyers monthly.",
-  },
-  {
-    step: "02",
-    title: "Comments & Posts Build Trust",
-    description: "Pinned promos lead visitors to clean brand graphic Posts.",
-  },
-  {
-    step: "03",
-    title: "Bio Link & Highlights Sell",
-    description: "Review Highlights & your Bio Link close direct orders.",
-  },
-];
-
-export const TRANSFORMATION_TIMELINE = [
-  { window: "Day 1 – 2", title: "Deep Research", outcome: "Strategy", description: "Niche audit, competitor hooks & 5-ID plan." },
-  { window: "Day 3 – 7", title: "5 Pages Live", outcome: "45+ Posts", description: "Brand Posts, Highlights, Bio Links & Reel Template." },
-  { window: "Day 15 – 30", title: "Daily Leads", outcome: "500+ Reels", description: "Checked reels & pinned comments drive inquiries." },
-  { window: "Day 60 – 90", title: "Brand Scale", outcome: "1.8M+ Views", description: "Post-live optimization multiplies organic sales." },
-];
-
 export const FIVE_PAGES = [
   {
     number: "01",
@@ -131,12 +55,7 @@ export const FIVE_PAGES = [
     role: "Sales Hub",
     description: "Your flagship showroom—clean brand Posts, Highlights & Bio Link.",
     reelTemplateText: "OFFICIAL BRAND • Tap Bio Link",
-    pinnedComment: "🔥 Official Store! Tap our Bio Link for instant WhatsApp order 👉",
-    sampleContent: [
-      "Post: Flagship Product Poster",
-      "Highlight: Verified Reviews",
-      "Reel: Brand Trust Story",
-    ],
+    pinnedComment: "Official Store! Tap our Bio Link for instant WhatsApp order →",
   },
   {
     number: "02",
@@ -144,15 +63,10 @@ export const FIVE_PAGES = [
     title: "Offers & Deals Page",
     metric: "+280K Views",
     monthlyVolume: "100 Reels + 9 Posts",
-    role: "Conversions",
+    role: "Offers",
     description: "Deal posters and seasonal offers pointing straight to your Bio Link.",
     reelTemplateText: "LIMITED OFFER • Check Bio Link",
-    pinnedComment: "🎉 20% Off live today! Tap Bio Link for instant WhatsApp order ✅",
-    sampleContent: [
-      "Post: Flat 20% Off Graphic",
-      "Highlight: Best-Seller Combos",
-      "Reel: Today's Top Deal",
-    ],
+    pinnedComment: "20% Off live today! Tap Bio Link for instant WhatsApp order →",
   },
   {
     number: "03",
@@ -160,15 +74,10 @@ export const FIVE_PAGES = [
     title: "Client Proof Page",
     metric: "88% Retention",
     monthlyVolume: "100 Reels + 9 Posts",
-    role: "Social Proof",
+    role: "Proof",
     description: "Client wins and review graphics that turn viewers into buyers.",
     reelTemplateText: "CLIENT RESULTS • Verified Proof",
-    pinnedComment: "⭐ Want similar results? Tap our Bio Link to chat directly 💬",
-    sampleContent: [
-      "Post: 5-Star Client Result",
-      "Highlight: Customer Screenshots",
-      "Reel: Real 3x ROI Story",
-    ],
+    pinnedComment: "Want similar results? Tap our Bio Link to chat directly →",
   },
   {
     number: "04",
@@ -176,15 +85,10 @@ export const FIVE_PAGES = [
     title: "Tips & Guides Page",
     metric: "4.8x Saves",
     monthlyVolume: "100 Reels + 9 Posts",
-    role: "Buyer Intent",
+    role: "Guides",
     description: "Quick buying tips carrying your Brand Template on every video.",
     reelTemplateText: "PRO GUIDE • Save & Tap Bio",
-    pinnedComment: "📌 Need pricing + checklist? Tap the Bio Link right above 👉",
-    sampleContent: [
-      "Post: 3 Mistakes Checklist",
-      "Highlight: Quick Buying FAQ",
-      "Reel: 60-Sec Expert Tip",
-    ],
+    pinnedComment: "Need pricing + checklist? Tap the Bio Link right above →",
   },
   {
     number: "05",
@@ -192,58 +96,10 @@ export const FIVE_PAGES = [
     title: "Viral Reach Page",
     metric: "+420K Views",
     monthlyVolume: "100+ Reels + 9 Posts",
-    role: "Mass Traffic",
+    role: "Traffic",
     description: "Viral hooks pulling fresh buyers into your brand funnel daily.",
     reelTemplateText: "TRENDING • Follow For Daily Tips",
-    pinnedComment: "🚀 Loved this? Tap our Bio Link for official products & WhatsApp!",
-    sampleContent: [
-      "Post: Brand Trust Graphic",
-      "Highlight: Start Here",
-      "Reel: Viral Niche Hook",
-    ],
-  },
-];
-
-export const FEATURES_DATA = [
-  {
-    id: "showroom",
-    title: "Pure Brand Posts",
-    description: "Main grid shows clean brand graphics only—zero video clutter.",
-    image: "/images/cartoon-showroom.jpg",
-    badge: "100% Branding",
-    span: "col-span-1 md:col-span-3",
-  },
-  {
-    id: "domains",
-    title: "5 IDs, 1 Brand",
-    description: "All 5 pages carry your brand name & Bio Link for 5x reach.",
-    image: "/images/cartoon-5pages.jpg",
-    badge: "5x Output",
-    span: "col-span-1 md:col-span-3",
-  },
-  {
-    id: "gemini",
-    title: "Zero Filming",
-    description: "We research, edit & brand all 500+ reels—zero camera time.",
-    image: "/images/cartoon-robot.jpg",
-    badge: "Hands-Free",
-    span: "col-span-1 md:col-span-2",
-  },
-  {
-    id: "shield",
-    title: "Pre-Post Safety Check",
-    description: "Every reel is verified for quality & policy before going live.",
-    image: "/images/cartoon-shield.jpg",
-    badge: "0% Ban Risk",
-    span: "col-span-1 md:col-span-2",
-  },
-  {
-    id: "whatsapp",
-    title: "Comments → Sales",
-    description: "Pinned promos & Bio Links send ready buyers to WhatsApp.",
-    image: "/images/cartoon-whatsapp.jpg",
-    badge: "Direct Leads",
-    span: "col-span-1 md:col-span-2",
+    pinnedComment: "Loved this? Tap our Bio Link for official products & WhatsApp!",
   },
 ];
 
@@ -352,28 +208,28 @@ export const TESTIMONIALS_DATA = [
     role: "Apex Loans & DSAs",
     headline: "Closed 4 extra loans in 45 days!",
     quote: "Their research nailed our exact buyer hooks. All 5 branded pages send WhatsApp leads daily.",
-    avatar: LUNERA_ASSETS.avatars[0],
+    avatar: "/images/real-avatar-1.jpg",
   },
   {
     name: "Amit Verma",
     role: "TradeCraft India",
     headline: "1,400+ leads in 60 days.",
     quote: "Every reel has our brand template and clean Posts grid—zero messy uploads.",
-    avatar: LUNERA_ASSETS.avatars[1],
+    avatar: "/images/real-reel-founder.jpg",
   },
   {
     name: "Karan Singhal",
     role: "Prime Estates Gurgaon",
     headline: "Closed a ₹2.2 Cr villa via Reels.",
     quote: "Buyers saw our reel, read the pinned comment, checked Highlights, and tapped our Bio Link.",
-    avatar: LUNERA_ASSETS.avatars[2],
+    avatar: "/images/real-process-2.jpg",
   },
   {
     name: "Dr. Neha Bansal",
     role: "GudTree Wellness",
     headline: "Orders tripled organically.",
     quote: "They track every post before and after publishing—our organic sales keep climbing.",
-    avatar: LUNERA_ASSETS.avatars[3],
+    avatar: "/images/real-avatar-2.jpg",
   },
 ];
 
@@ -418,8 +274,8 @@ export const BLOG_POSTS = [
   {
     slug: "showroom-and-billboard-model",
     title: "Reels = Traffic, Branded Posts = Sales",
-    excerpt: "Keep Posts 100% brand graphics while templated Reels pull traffic.",
-    coverImage: "/images/visual-posts-bio-highlights.jpg",
+    excerpt: "Keep Posts 100% brand graphics while templated Reels pull traffic daily.",
+    coverImage: "/images/real-post-1.jpg",
     readTime: "3 min read",
     author: "StartupRoad AI",
     authorRole: "Growth Team",
@@ -427,35 +283,35 @@ export const BLOG_POSTS = [
     sections: [
       {
         heading: "Why Clean Brand Posts Convert",
-        body: "Keeping only crisp branded product & offer graphics in your Posts grid builds instant buyer trust.",
+        body: "Keeping only crisp branded product & offer graphics in your Posts grid builds instant buyer trust the moment reel viewers tap your profile.",
       },
       {
         heading: "Highlights & Bio Link Close Orders",
-        body: "Reviews, Offers, Catalog, and Order Highlights paired with your Bio Link turn reel viewers into buyers.",
+        body: "Reviews, Offers, Catalog, and Order Highlights paired with your clickable Bio Link turn curious reel viewers into direct WhatsApp buyers.",
       },
     ],
   },
   {
     slug: "why-5-domains-beat-1-account",
     title: "Why 5 Branded IDs Beat 1 Page by 8x",
-    excerpt: "5 pages in your name delivering 500+ reels & 45+ brand graphics.",
-    coverImage: "/images/visual-5-branded-pages.jpg",
+    excerpt: "5 pages in your name delivering 500+ reels & 45+ brand graphics combined.",
+    coverImage: "/images/real-process-2.jpg",
     readTime: "4 min read",
     author: "Dheeraj K.",
-    authorRole: "Architect",
+    authorRole: "Growth Architect",
     date: "Nov 14, 2026",
     sections: [
       {
         heading: "Combined 5-ID Volume Wins",
-        body: "Five branded handles capture five buyer angles—Official, Offers, Reviews, Tips, and Daily—all routing to your Bio Link.",
+        body: "Five branded handles capture five distinct buyer angles—Official, Offers, Reviews, Tips, and Daily—all routing straight to your Bio Link.",
       },
     ],
   },
   {
     slug: "iron-shield-compliance",
     title: "How Pinned Comment Promos Double Leads",
-    excerpt: "Turn every 'Price?' and 'Link?' comment into a Bio Link tap.",
-    coverImage: "/images/visual-comment-brand-promo.jpg",
+    excerpt: "Turn every 'Price?' and 'Link?' comment into an instant Bio Link tap.",
+    coverImage: "/images/real-comment-bg.jpg",
     readTime: "3 min read",
     author: "Growth Team",
     authorRole: "Conversion",
@@ -463,15 +319,15 @@ export const BLOG_POSTS = [
     sections: [
       {
         heading: "Capture Every High-Intent Viewer",
-        body: "Pinning your brand promo at the top of comments converts curious viewers straight into WhatsApp chats.",
+        body: "Pinning your brand promo at the top of comments and replying fast converts curious viewers straight into WhatsApp conversations.",
       },
     ],
   },
   {
     slug: "whatsapp-lead-routing-for-dsas",
     title: "Brand Templates on Every Viral Reel",
-    excerpt: "Keep your logo & Bio CTA visible on every single view.",
-    coverImage: "/images/visual-branded-reel-template.jpg",
+    excerpt: "Keep your logo & Bio CTA visible on every single organic view.",
+    coverImage: "/images/real-reel-founder.jpg",
     readTime: "3 min read",
     author: "Growth Team",
     authorRole: "Lead Funnels",
@@ -479,7 +335,7 @@ export const BLOG_POSTS = [
     sections: [
       {
         heading: "Constant Brand Recall",
-        body: "Your branded top header and bottom CTA make viewers remember your name and tap straight into your Bio Link.",
+        body: "Your branded top header and bottom Bio-Link CTA make viewers remember your name and tap straight into your Bio Link.",
       },
     ],
   },
@@ -487,15 +343,15 @@ export const BLOG_POSTS = [
     slug: "lessons-from-210-reels-per-day",
     title: "Deep Research + Pre & Post-Live QA",
     excerpt: "How we check every video before and after posting for safe growth.",
-    coverImage: "/images/cartoon-robot.jpg",
+    coverImage: "/images/real-process-3.jpg",
     readTime: "4 min read",
     author: "StartupRoad Labs",
     authorRole: "Operations",
     date: "Oct 19, 2026",
     sections: [
       {
-        heading: "Quality Before & After",
-        body: "Researching winning hooks first and auditing live reach after posting keeps all 5 pages scaling steadily.",
+        heading: "Quality Before & After Publishing",
+        body: "Researching winning hooks first, verifying every video before posting, and tracking live reach daily keeps all 5 pages scaling steadily.",
       },
     ],
   },

@@ -136,14 +136,27 @@ export function Navbar({
                 </Link>
               ))}
               <div className="pt-2">
-                <LuneraButton
-                  variant="blue"
-                  href="/#pricing"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full"
-                >
-                  Launch 5 Pages
-                </LuneraButton>
+                {onDeployClick ? (
+                  <LuneraButton
+                    variant="blue"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onDeployClick();
+                    }}
+                    className="w-full"
+                  >
+                    Launch 5 Pages
+                  </LuneraButton>
+                ) : (
+                  <LuneraButton
+                    variant="blue"
+                    href="/#pricing"
+                    onClick={() => setMobileOpen(false)}
+                    className="w-full"
+                  >
+                    Launch 5 Pages
+                  </LuneraButton>
+                )}
               </div>
             </div>
           </motion.div>
