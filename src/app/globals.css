@@ -34,7 +34,18 @@ body {
   font-feature-settings: "cv03" on, "cv04" on, "cv11" on;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   overflow-x: hidden;
+}
+
+/* Native App Horizontal Carousel (hide scrollbars cleanly) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::selection {

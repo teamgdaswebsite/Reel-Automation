@@ -64,10 +64,10 @@ export function HeroVideoPoster({ brand }: { brand: string }) {
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a1630]/85 via-[#0a1630]/40 to-[#0b4ecc]/35" />
 
       {/* Top Chrome Bar */}
-      <div className="relative z-10 flex items-center justify-between px-5 sm:px-6 pt-4 sm:pt-5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/16 border border-white/30 backdrop-blur-md text-[11px] font-medium text-white">
+      <div className="relative z-10 flex items-center justify-between px-3.5 sm:px-6 pt-3 sm:pt-5">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/16 border border-white/30 backdrop-blur-md text-[10px] sm:text-[11px] font-medium text-white">
           <span className="w-1.5 h-1.5 rounded-full bg-[#5b9dfa] animate-pulse" />
-          <span>2-Min Walkthrough · Plays Inline</span>
+          <span>2-Min Demo · Inline</span>
         </div>
         <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0a1630]/55 border border-white/20 backdrop-blur-md text-[11px] font-mono text-white/90">
           <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
@@ -81,21 +81,26 @@ export function HeroVideoPoster({ brand }: { brand: string }) {
           <motion.span
             animate={{ scale: [1, 1.4, 1], opacity: [0.5, 0, 0.5] }}
             transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
-            className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-white/60"
+            className="absolute w-16 h-16 sm:w-24 sm:h-24 rounded-full border-2 border-white/60"
           />
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-[#0b4ecc] flex items-center justify-center shadow-[0_14px_40px_rgba(6,20,60,0.45)] group-hover:scale-110 transition-transform duration-300 relative z-10">
-            <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-[#0b4ecc] ml-1" />
+          <div className="w-13 h-13 sm:w-20 sm:h-20 rounded-full bg-white text-[#0b4ecc] flex items-center justify-center shadow-[0_14px_40px_rgba(6,20,60,0.45)] group-hover:scale-110 transition-transform duration-300 relative z-10">
+            <Play className="w-5 h-5 sm:w-8 sm:h-8 fill-[#0b4ecc] ml-0.5 sm:ml-1" />
           </div>
         </div>
       </div>
 
-      {/* Bottom Live System Glass Bar */}
-      <div className="absolute bottom-4 sm:bottom-5 inset-x-4 sm:inset-x-6 z-10 flex flex-wrap items-center justify-between gap-2 bg-[#0a1630]/55 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 text-[11px] text-white/90">
-        <span className="font-medium">500+ Templated Reels → Traffic</span>
+      {/* Bottom Live System Glass Bar (compact single pill on mobile, full bar on sm+) */}
+      <div className="absolute bottom-3 sm:bottom-5 inset-x-3 sm:inset-x-6 z-10 flex items-center justify-center sm:justify-between gap-2 bg-[#0a1630]/60 backdrop-blur-md border border-white/20 rounded-full sm:rounded-2xl px-3.5 sm:px-4 py-1.5 sm:py-2.5 text-[10px] sm:text-[11px] text-white/95">
+        <span className="sm:hidden font-medium truncate">
+          500+ Reels · 45+ Posts · Bio Link Sales
+        </span>
+        <span className="hidden sm:inline font-medium">500+ Templated Reels → Traffic</span>
         <span className="hidden sm:inline text-white/45">•</span>
-        <span className="font-medium">Pinned Comment Promos</span>
+        <span className="hidden sm:inline font-medium">Pinned Comment Promos</span>
         <span className="hidden sm:inline text-white/45">•</span>
-        <span className="font-medium text-[#a0fab8]">45+ Brand Posts + Bio Link → Sales</span>
+        <span className="hidden sm:inline font-medium text-[#a0fab8]">
+          45+ Brand Posts + Bio Link → Sales
+        </span>
       </div>
     </div>
   );
@@ -142,8 +147,18 @@ export function FivePagesStudioPreview({
         </div>
       </div>
 
-      {/* 5 Interactive Mini Instagram Profiles with REAL PHOTOGRAPHY GRIDS */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+      {/* Mobile Swipe Hint Bar */}
+      <div className="relative z-10 flex lg:hidden items-center justify-between mb-2.5 px-0.5">
+        <span className="text-[11px] font-medium text-[#55607a]">
+          Tap any ID to inspect
+        </span>
+        <span className="text-[10.5px] font-mono font-semibold text-[#2463eb]">
+          Swipe 5 IDs →
+        </span>
+      </div>
+
+      {/* 5 Interactive Mini Instagram Profiles: Horizontal App Carousel on Mobile, 5-Col Grid on Desktop */}
+      <div className="relative z-10 flex lg:grid lg:grid-cols-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory gap-3 mb-5 pb-2 lg:pb-0 -mx-2 px-2 lg:mx-0 lg:px-0 no-scrollbar">
         {FIVE_PAGES.map((page, idx) => {
           const isSelected = selectedIdx === idx;
           // Rotate photo order per page so all 5 pages look genuinely distinct and vibrant
@@ -159,10 +174,10 @@ export function FivePagesStudioPreview({
               onClick={() => onSelect(idx)}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.04 }}
               whileHover={{ y: -4 }}
-              className={`relative text-left rounded-[20px] p-3 border transition-all cursor-pointer flex flex-col justify-between ${
+              className={`relative min-w-[205px] sm:min-w-[215px] lg:min-w-0 snap-center flex-shrink-0 text-left rounded-[20px] p-3 border transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
                   ? "bg-white border-[#2463eb] shadow-[0_14px_32px_-14px_rgba(36,99,235,0.34)]"
                   : "bg-white/90 border-[#e7ebf2] hover:border-[#bfd4ff] hover:bg-white"

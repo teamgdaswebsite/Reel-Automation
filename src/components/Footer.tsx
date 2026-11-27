@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="bg-[#f6f8fb] border-t border-[#e7ebf2] py-14">
+    <footer className="bg-[#f6f8fb] border-t border-[#e7ebf2] pt-12 pb-28 md:py-14">
       <div className="lunera-container">
         <div className="flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-[#e7ebf2]">
           <div className="max-w-xs">

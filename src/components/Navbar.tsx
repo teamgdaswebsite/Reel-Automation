@@ -40,7 +40,7 @@ export function Navbar({
       } z-50 px-4 sm:px-6 pt-3 pb-2 pointer-events-none`}
     >
       <div
-        className={`pointer-events-auto max-w-[1060px] mx-auto h-[58px] px-4 sm:px-5 rounded-full flex items-center justify-between transition-all duration-300 ${
+        className={`pointer-events-auto max-w-[1060px] mx-auto h-[50px] sm:h-[58px] px-3.5 sm:px-5 rounded-full flex items-center justify-between transition-all duration-300 ${
           isLightMode
             ? "bg-white/92 backdrop-blur-xl border border-[#e7ebf2] shadow-[0_6px_24px_-8px_rgba(10,22,48,0.12)]"
             : "bg-white/14 backdrop-blur-xl border border-white/28 shadow-[0_8px_28px_-10px_rgba(6,20,60,0.22)]"
