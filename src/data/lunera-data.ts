@@ -252,6 +252,7 @@ export const PROCESS_STEPS = [
     number: "01",
     title: "Deep Niche & Competitor Research",
     description: "We study your buyers, top competitors, and winning viral hooks before making any content.",
+    image: "/images/real-process-1.jpg",
     deliverables: [
       "Niche & audience audit",
       "Competitor hook breakdown",
@@ -262,6 +263,7 @@ export const PROCESS_STEPS = [
     number: "02",
     title: "Build 5 Brand Pages & Templates",
     description: "We create 5 pages in your name with Bio Links, 45+ brand Posts, Highlights & Reel Templates.",
+    image: "/images/real-process-2.jpg",
     deliverables: [
       "5 branded IDs + Bio Links",
       "45+ pure brand graphics",
@@ -272,6 +274,7 @@ export const PROCESS_STEPS = [
     number: "03",
     title: "Pre-Post Quality & Safety Check",
     description: "Before anything publishes, we verify hooks, brand framing, captions, and Instagram safety rules.",
+    image: "/images/real-process-3.jpg",
     deliverables: [
       "Brand & visual QA check",
       "Spam & policy safety filter",
@@ -282,6 +285,7 @@ export const PROCESS_STEPS = [
     number: "04",
     title: "Post Live & Track Performance",
     description: "After posting, we monitor reach, replies, and Bio clicks daily—scaling what drives sales.",
+    image: "/images/real-process-4.jpg",
     deliverables: [
       "Daily reach & comment checks",
       "Active comment promo replies",

@@ -68,44 +68,50 @@ export default function StartupRoadHomePage() {
     target: heroStageRef,
     offset: ["start end", "end start"],
   });
-  const heroVideoY = useTransform(heroProgress, [0, 1], [12, -16]);
+  const heroVideoY = useTransform(heroProgress, [0, 1], [10, -16]);
 
   return (
-    <div className="min-h-screen bg-white text-[#212121] flex flex-col relative">
-      {/* Ultra-thin 2px Scroll Progress Indicator (Glow Azure → Champagne) */}
+    <div className="min-h-screen bg-white text-[#0a1630] flex flex-col relative">
+      {/* Ultra-thin 2px Scroll Progress Bar */}
       <motion.div
         style={{ scaleX: smoothProgress }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#0085ee] via-[#72bdf7] to-[#c2a463] origin-left z-[60] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#2463eb] via-[#5b9dfa] to-[#a9cbff] origin-left z-[60] pointer-events-none"
       />
 
-      <Navbar onDeployClick={() => setDeployModal(true)} />
+      <Navbar onDeployClick={() => setDeployModal(true)} overSky />
 
       <main className="flex-1">
-        {/* ================= 1. GLOW-INSPIRED WARM PORCELAIN HERO (2-LINE TITLE + INLINE YOUTUBE) ================= */}
-        <section className="relative pt-10 sm:pt-14 pb-20 overflow-hidden bg-premium-hero">
-          <div className="absolute inset-0 bg-minimal-grid pointer-events-none" />
-          <div className="absolute inset-0 bg-grain-subtle pointer-events-none" />
-          <div className="animate-orb-slow absolute -top-24 left-1/4 w-[440px] h-[300px] rounded-full bg-[#0085ee]/[0.11] blur-[100px] pointer-events-none" />
-          <div className="animate-orb-slower absolute top-24 right-1/5 w-[340px] h-[250px] rounded-full bg-[#c2a463]/[0.11] blur-[100px] pointer-events-none" />
+        {/* ================= 1. TIDEMARK VIVID BLUE SKY + CUMULUS CLOUDS HERO ================= */}
+        <section className="relative pt-28 sm:pt-32 pb-20 overflow-hidden bg-[#0b4ecc]">
+          {/* Real Cobalt Sky & Sunlit White Cumulus Clouds Background */}
+          <img
+            src="/images/tidemark-sky.jpg"
+            alt="Cobalt blue sky with sunlit white clouds"
+            className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+          />
+          <div className="tm-sky-overlay absolute inset-0 pointer-events-none" />
+          {/* Smooth melt from clouds into pure white section below */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
 
           <div className="lunera-container relative z-10 flex flex-col items-center text-center">
+            {/* Translucent Frosted Glass Pill Badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="relative overflow-hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#ebebeb] shadow-[0_1px_4px_rgba(12,12,13,0.06)] text-[11.5px] font-medium text-[#212121] mb-5"
+              className="relative overflow-hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md text-[11.5px] font-medium text-white mb-5"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0085ee] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
               <span>5 Branded Instagram Pages · Zero Filming</span>
-              <span className="animate-sheen absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-[#0085ee]/18 to-transparent pointer-events-none" />
+              <span className="animate-sheen absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
             </motion.div>
 
-            {/* Tight, Proportional 2-Line Headline */}
+            {/* Tight, Proportional 2-Line Crisp White Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[26px] sm:text-[36px] lg:text-[42px] font-semibold tracking-[-0.035em] leading-[1.12] text-black max-w-4xl mb-4"
+              className="text-[26px] sm:text-[36px] lg:text-[42px] font-semibold tracking-[-0.035em] leading-[1.12] text-white max-w-4xl mb-4 drop-shadow-[0_2px_16px_rgba(6,20,60,0.25)]"
             >
               We Build 5 Branded Instagram Pages For You.
               <br />
@@ -116,14 +122,14 @@ export default function StartupRoadHomePage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[13.5px] sm:text-[15px] text-[#696969] max-w-lg leading-[1.6] mb-7"
+              className="text-[13.5px] sm:text-[15px] text-white/90 max-w-lg leading-[1.6] mb-7"
             >
               Deep research, your brand name, bio link, reel templates &amp; comment promos—
               <br className="hidden sm:block" />{" "}
               checked before and after every post.
             </motion.p>
 
-            {/* Glow-Style High-Contrast Tactile CTAs */}
+            {/* Tidemark Pure White + Frosted Glass CTAs over Cobalt Sky */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -131,7 +137,7 @@ export default function StartupRoadHomePage() {
               className="flex flex-col sm:flex-row items-center gap-3 mb-11 w-full sm:w-auto"
             >
               <LuneraButton
-                variant="blue"
+                variant="white"
                 onClick={() => setDeployModal(true)}
                 className="w-full sm:w-auto px-6 py-2.5 text-[13.5px]"
               >
@@ -140,23 +146,23 @@ export default function StartupRoadHomePage() {
               <LuneraButton
                 variant="outline"
                 href="#visual-proof"
-                className="w-full sm:w-auto px-6 py-2.5 text-[13.5px]"
+                className="w-full sm:w-auto px-6 py-2.5 text-[13.5px] !bg-white/15 !text-white !border-white/35 hover:!bg-white/25 backdrop-blur-md"
               >
                 <span>See Live Preview</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </LuneraButton>
             </motion.div>
 
-            {/* Tactile White-Bezel Inline YouTube Player with Glow Petrol Shadow */}
+            {/* Tidemark Thick Frosted White Bezel Frame floating right over the billowing clouds */}
             <motion.div
               ref={heroStageRef}
               style={{ y: heroVideoY }}
               initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-[860px] p-2 sm:p-2.5 rounded-[32px] bg-white border border-[#ebebeb] glow-device-shadow"
+              className="w-full max-w-[860px] rounded-[28px] tm-glass-frame overflow-hidden bg-[#0a1630]"
             >
-              <div className="w-full aspect-video rounded-[24px] overflow-hidden bg-[#102329]">
+              <div className="w-full aspect-video overflow-hidden bg-[#0a1630]">
                 {!isPlayingHeroVideo ? (
                   <button
                     type="button"
@@ -178,19 +184,19 @@ export default function StartupRoadHomePage() {
               </div>
             </motion.div>
 
-            {/* Clean Single Trust Strip */}
+            {/* Crisp Navy Trust Strip resting cleanly on the white cloud melt */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="w-full max-w-[860px] mt-10 pt-6 border-t border-[#ebebeb] flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+              className="w-full max-w-[860px] mt-10 pt-5 border-t border-[#e7ebf2] flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
             >
               {TRUST_PILLARS.map((pillar) => (
                 <span
                   key={pillar}
-                  className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#696969]"
+                  className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#55607a]"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0085ee]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2463eb]" />
                   <span>{pillar}</span>
                 </span>
               ))}
@@ -198,36 +204,33 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 2. LIVE INTERACTIVE VISUAL PROOF (WARM PORCELAIN STUDIO) ================= */}
+        {/* ================= 2. LIVE INTERACTIVE VISUAL PROOF (REAL PHOTOGRAPHY + ICE-BLUE RADIAL CARDS) ================= */}
         <section
           id="visual-proof"
-          className="relative py-20 bg-premium-studio border-y border-[#ebebeb] scroll-mt-20 overflow-hidden"
+          className="relative py-20 tm-section-ice border-y border-[#e7ebf2] scroll-mt-20 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-studio-dots opacity-55 pointer-events-none" />
-          <div className="absolute inset-0 bg-grain-subtle pointer-events-none" />
-
           <div className="lunera-container relative z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9">
               <div className="max-w-md">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0085ee]">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                   Live System Preview
                 </span>
-                <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-black mt-1.5 leading-[1.15]">
+                <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1.5 leading-[1.15]">
                   See how your 5 pages work.
                 </h2>
               </div>
 
-              <div className="flex items-center gap-2 bg-white border border-[#e5e4e2] rounded-full p-1.5 pl-4 shadow-[0_2px_10px_rgba(14,52,69,0.06)] w-full md:w-auto md:min-w-[280px] focus-within:border-[#0085ee] transition-colors">
-                <span className="text-xs text-[#696969] whitespace-nowrap">Your brand:</span>
-                <div className="flex items-center flex-1 bg-[#f8f7f7] border border-[#ebebeb] rounded-full px-3 py-1">
-                  <span className="text-xs font-mono text-[#0085ee] font-semibold">@</span>
+              <div className="flex items-center gap-2 bg-white border border-[#e7ebf2] rounded-full p-1.5 pl-4 shadow-[0_2px_10px_rgba(10,22,48,0.06)] w-full md:w-auto md:min-w-[280px] focus-within:border-[#2463eb] transition-colors">
+                <span className="text-xs text-[#55607a] whitespace-nowrap">Your brand:</span>
+                <div className="flex items-center flex-1 bg-[#f6f8fb] border border-[#e7ebf2] rounded-full px-3 py-1">
+                  <span className="text-xs font-mono text-[#2463eb] font-semibold">@</span>
                   <input
                     type="text"
                     value={brandInput}
                     onChange={(e) => setBrandInput(e.target.value)}
                     placeholder="yourbrand"
                     aria-label="Preview your brand name"
-                    className="w-full bg-transparent text-xs sm:text-[13px] font-medium text-black focus:outline-none placeholder:text-[#999999] ml-0.5"
+                    className="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#0a1630] focus:outline-none placeholder:text-[#98a2b8] ml-0.5"
                   />
                 </div>
               </div>
@@ -242,16 +245,16 @@ export default function StartupRoadHomePage() {
             </AppearBox>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              <AppearBox className="glow-card p-5 flex flex-col justify-between hover:-translate-y-1">
+              <AppearBox className="tm-card p-5 flex flex-col justify-between hover:-translate-y-1">
                 <div>
-                  <span className="text-[10.5px] font-mono uppercase tracking-wider text-[#16a34a]">
+                  <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#15803d]">
                     02 · Posts + Bio Link = Sales
                   </span>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-black mt-1 mb-1">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0a1630] mt-1 mb-1">
                     Pure Brand Graphics Grid
                   </h3>
-                  <p className="text-[13px] text-[#696969] leading-relaxed mb-4">
-                    Posts show only your brand graphics. Highlights &amp; Bio Link close orders.
+                  <p className="text-[13px] text-[#55607a] leading-relaxed mb-4">
+                    Posts show only your brand visuals. Highlights &amp; Bio Link close orders.
                   </p>
                 </div>
                 <PostsBioHighlightsMockup brand={cleanBrand} />
@@ -259,16 +262,16 @@ export default function StartupRoadHomePage() {
 
               <AppearBox
                 delay={0.07}
-                className="glow-card p-5 flex flex-col justify-between hover:-translate-y-1"
+                className="tm-card p-5 flex flex-col justify-between hover:-translate-y-1"
               >
                 <div>
-                  <span className="text-[10.5px] font-mono uppercase tracking-wider text-[#0085ee]">
+                  <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                     03 · Reels = Viral Traffic
                   </span>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-black mt-1 mb-1">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0a1630] mt-1 mb-1">
                     Brand Template on Every Reel
                   </h3>
-                  <p className="text-[13px] text-[#696969] leading-relaxed mb-4">
+                  <p className="text-[13px] text-[#55607a] leading-relaxed mb-4">
                     Your top brand header &amp; bottom Bio-Link CTA stay on all 500+ reels.
                   </p>
                 </div>
@@ -277,16 +280,16 @@ export default function StartupRoadHomePage() {
 
               <AppearBox
                 delay={0.14}
-                className="glow-card p-5 flex flex-col justify-between hover:-translate-y-1"
+                className="tm-card p-5 flex flex-col justify-between hover:-translate-y-1"
               >
                 <div>
-                  <span className="text-[10.5px] font-mono uppercase tracking-wider text-[#0085ee]">
+                  <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                     04 · Comment Promotion
                   </span>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-black mt-1 mb-1">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0a1630] mt-1 mb-1">
                     Brand Promo in Every Comment
                   </h3>
-                  <p className="text-[13px] text-[#696969] leading-relaxed mb-4">
+                  <p className="text-[13px] text-[#55607a] leading-relaxed mb-4">
                     Pinned offers &amp; quick replies route every &quot;Price?&quot; comment to your Bio Link.
                   </p>
                 </div>
@@ -296,28 +299,28 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 3. OUR PROCESS (4-STEP GLOW CARDS + FLOWING AZURE BEAM) ================= */}
-        <section id="process" className="relative py-20 overflow-hidden scroll-mt-20 bg-premium-light">
+        {/* ================= 3. OUR PROCESS (REAL AGENCY PHOTOGRAPHY IN ALL 4 CARDS) ================= */}
+        <section id="process" className="relative py-20 overflow-hidden scroll-mt-20 tm-section-white">
           <div className="absolute inset-0 bg-minimal-grid opacity-55 pointer-events-none" />
 
           <div className="lunera-container relative z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
               <div className="max-w-md">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0085ee]">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                   Our Process
                 </span>
-                <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-black mt-1.5 leading-[1.15]">
+                <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1.5 leading-[1.15]">
                   Research first. Checked before &amp; after.
                 </h2>
               </div>
-              <p className="text-[13.5px] text-[#696969] max-w-xs leading-relaxed">
+              <p className="text-[13.5px] text-[#55607a] max-w-xs leading-relaxed">
                 Nothing publishes blindly—every page starts with deep research and gets tracked live.
               </p>
             </div>
 
             <div className="relative">
-              <div className="hidden lg:block absolute top-10 left-8 right-8 h-[1px] bg-[#e6e5e3] overflow-hidden pointer-events-none">
-                <div className="animate-flow-beam h-full w-40 bg-gradient-to-r from-transparent via-[#0085ee] to-transparent" />
+              <div className="hidden lg:block absolute top-20 left-8 right-8 h-[1px] bg-[#dce7ff] overflow-hidden pointer-events-none">
+                <div className="animate-flow-beam h-full w-40 bg-gradient-to-r from-transparent via-[#2463eb] to-transparent" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
@@ -329,27 +332,37 @@ export default function StartupRoadHomePage() {
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.45, delay: idx * 0.08 }}
                     whileHover={{ y: -4 }}
-                    className="glow-card p-5 flex flex-col justify-between"
+                    className="tm-card p-4 flex flex-col justify-between group"
                   >
                     <div>
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full glow-azure-gradient text-[11px] font-mono font-semibold text-white shadow-[0_4px_12px_rgba(0,133,238,0.28)]">
-                        {step.number}
-                      </span>
-                      <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-[#212121] mt-3.5 mb-1.5 leading-snug">
+                      {/* Real Editorial Agency Photography Header */}
+                      <div className="relative h-36 w-full rounded-[16px] overflow-hidden mb-4 bg-[#eaf1ff]">
+                        <img
+                          src={step.image}
+                          alt={step.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1630]/45 via-transparent to-transparent" />
+                        <span className="absolute top-2.5 left-2.5 inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 text-[#2463eb] font-mono text-[11px] font-bold shadow-xs">
+                          {step.number}
+                        </span>
+                      </div>
+
+                      <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-[#0a1630] mb-1.5 leading-snug px-1">
                         {step.title}
                       </h3>
-                      <p className="text-[12.5px] text-[#696969] leading-relaxed mb-4">
+                      <p className="text-[12.5px] text-[#55607a] leading-relaxed mb-4 px-1">
                         {step.description}
                       </p>
                     </div>
 
-                    <ul className="space-y-1.5 pt-3.5 border-t border-[#f2f1ef]">
+                    <ul className="space-y-1.5 pt-3.5 border-t border-[#e7ebf2] px-1">
                       {step.deliverables.map((d) => (
                         <li
                           key={d}
-                          className="flex items-center gap-2 text-[11.5px] font-medium text-[#212121]"
+                          className="flex items-center gap-2 text-[11.5px] font-medium text-[#0a1630]"
                         >
-                          <Check className="w-3.5 h-3.5 text-[#0085ee] flex-shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#2463eb] flex-shrink-0" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -361,63 +374,71 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 4. BEFORE VS AFTER (MUTED LIGHT VS GLOW DEEP PETROL INNER-GLOW) ================= */}
+        {/* ================= 4. BEFORE VS AFTER (CRISP LIGHT VS COBALT SKY & CLOUDS) ================= */}
         <section
           id="story"
-          className="relative py-20 bg-premium-studio border-y border-[#ebebeb] scroll-mt-20 overflow-hidden"
+          className="relative py-20 tm-section-ice border-y border-[#e7ebf2] scroll-mt-20 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-studio-dots opacity-50 pointer-events-none" />
-          <div className="absolute inset-0 bg-grain-subtle pointer-events-none" />
-
           <div className="lunera-container relative z-10">
             <div className="text-center max-w-md mx-auto mb-10">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0085ee]">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                 The Difference
               </span>
-              <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-black mt-1.5 leading-[1.15]">
+              <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1.5 leading-[1.15]">
                 What changes when you join.
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-10">
-              <AppearBox className="glow-card p-6 sm:p-7">
-                <span className="text-[10.5px] font-mono uppercase tracking-wider text-[#888888]">
+              <AppearBox className="bg-white border border-[#e7ebf2] rounded-[24px] p-6 sm:p-7 shadow-[0_1px_2px_rgba(10,22,48,0.04)]">
+                <span className="text-[10.5px] font-mono uppercase tracking-wider text-[#6b7690]">
                   Before
                 </span>
-                <h3 className="text-[16px] font-semibold text-[#212121] mt-1 mb-4">
+                <h3 className="text-[16px] font-semibold text-[#0a1630] mt-1 mb-4">
                   {BEFORE_AFTER_STORY.beforeTitle}
                 </h3>
                 <ul className="space-y-2.5">
                   {BEFORE_AFTER_STORY.beforePoints.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2.5 text-[13.5px] text-[#696969]">
-                      <XCircle className="w-4 h-4 text-[#a8a297] flex-shrink-0" />
+                    <li key={pt} className="flex items-center gap-2.5 text-[13.5px] text-[#55607a]">
+                      <XCircle className="w-4 h-4 text-[#98a2b8] flex-shrink-0" />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
               </AppearBox>
 
-              {/* Glow Signature Deep Petrol Card with Cyan Inner-Glow */}
-              <AppearBox delay={0.08} className="rounded-[28px] glow-petrol-surface border border-white/15 p-6 sm:p-7 text-white">
-                <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#72bdf7]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#c2a463]" />
-                  After
-                </span>
-                <h3 className="text-[16px] font-semibold text-white mt-1 mb-4">
-                  {BEFORE_AFTER_STORY.afterTitle}
-                </h3>
-                <ul className="space-y-2.5">
-                  {BEFORE_AFTER_STORY.afterPoints.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2.5 text-[13.5px] font-medium text-white/90">
-                      <CheckCircle2 className="w-4 h-4 text-[#72bdf7] flex-shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+              {/* Tidemark Cobalt Sky + Clouds "After" Card */}
+              <AppearBox
+                delay={0.08}
+                className="relative rounded-[24px] overflow-hidden border-[5px] border-white/80 shadow-[0_24px_50px_-24px_rgba(11,78,204,0.45)] p-6 sm:p-7 text-white"
+              >
+                <img
+                  src="/images/tidemark-sky.jpg"
+                  alt="Cobalt sky clouds backdrop"
+                  className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none"
+                />
+                <div className="tm-sky-card-overlay absolute inset-0 pointer-events-none" />
+                <div className="relative z-10">
+                  <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#cfe2ff]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a0fab8]" />
+                    After
+                  </span>
+                  <h3 className="text-[16px] font-semibold text-white mt-1 mb-4">
+                    {BEFORE_AFTER_STORY.afterTitle}
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {BEFORE_AFTER_STORY.afterPoints.map((pt) => (
+                      <li key={pt} className="flex items-center gap-2.5 text-[13.5px] font-medium text-white">
+                        <CheckCircle2 className="w-4 h-4 text-[#a0fab8] flex-shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </AppearBox>
             </div>
 
-            <AppearBox className="max-w-4xl mx-auto glow-card py-6 px-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebebeb]">
+            <AppearBox className="max-w-4xl mx-auto bg-white border border-[#e7ebf2] rounded-[24px] py-6 px-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e7ebf2] shadow-[0_1px_3px_rgba(10,22,48,0.05)]">
               {METRICS_DATA.map((m) => (
                 <AnimatedCounter
                   key={m.label}
@@ -432,16 +453,16 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 5. FLAGSHIP PRICING (STARTING ₹30,000/MO · CENTER GLOW PETROL CARD) ================= */}
-        <section id="pricing" className="relative py-20 scroll-mt-20 bg-premium-pricing overflow-hidden">
+        {/* ================= 5. FLAGSHIP PRICING (STARTING ₹30,000/MO · CENTER COBALT SKY CARD) ================= */}
+        <section id="pricing" className="relative py-20 scroll-mt-20 tm-section-white overflow-hidden">
           <div className="absolute inset-0 bg-minimal-grid opacity-50 pointer-events-none" />
 
           <div className="lunera-container relative z-10">
             <div className="text-center max-w-md mx-auto mb-12">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0085ee]">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                 Pricing · Starting ₹30,000/mo
               </span>
-              <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-black mt-1.5 leading-[1.15]">
+              <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1.5 leading-[1.15]">
                 Simple plans, clear ROI.
               </h2>
             </div>
@@ -457,13 +478,20 @@ export default function StartupRoadHomePage() {
                       viewport={{ once: true, amount: 0.25 }}
                       transition={{ duration: 0.45, delay: idx * 0.08 }}
                       whileHover={{ y: -5 }}
-                      className="relative rounded-[28px] p-6 sm:p-7 flex flex-col justify-between glow-petrol-surface border border-white/15 text-white"
+                      className="relative rounded-[26px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden border-[5px] border-white/80 shadow-[0_28px_60px_-24px_rgba(11,78,204,0.48)] text-white"
                     >
-                      <div>
+                      <img
+                        src="/images/tidemark-sky.jpg"
+                        alt="Sky backdrop"
+                        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none"
+                      />
+                      <div className="tm-sky-card-overlay absolute inset-0 pointer-events-none" />
+
+                      <div className="relative z-10">
                         <div className="flex items-center justify-between gap-2 mb-2.5">
                           <h3 className="text-[15px] font-semibold text-white">{tier.name}</h3>
-                          <span className="relative overflow-hidden text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#c2a463]/20 border border-[#c2a463]/50 text-[#e8d5a8]">
-                            <span className="animate-sheen absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
+                          <span className="relative overflow-hidden text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 border border-white/35 text-white backdrop-blur-xs">
+                            <span className="animate-sheen absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
                             <span className="relative z-10">{tier.badge}</span>
                           </span>
                         </div>
@@ -472,22 +500,22 @@ export default function StartupRoadHomePage() {
                           <span className="text-[32px] font-semibold tracking-[-0.035em] text-white">
                             {tier.price}
                           </span>
-                          <span className="text-xs text-white/60">{tier.period}</span>
+                          <span className="text-xs text-white/75">{tier.period}</span>
                         </div>
-                        <p className="text-[13px] text-white/75 mb-5">{tier.description}</p>
+                        <p className="text-[13px] text-white/85 mb-5">{tier.description}</p>
 
                         <LuneraButton
-                          variant="blue"
+                          variant="white"
                           onClick={() => setDeployModal(true)}
                           className="w-full mb-5 py-2.5 text-[13px]"
                         >
                           {tier.cta}
                         </LuneraButton>
 
-                        <ul className="space-y-2.5 pt-4 border-t border-white/12 text-[13px] text-white/90">
+                        <ul className="space-y-2.5 pt-4 border-t border-white/20 text-[13px] text-white/95">
                           {tier.features.map((feat) => (
                             <li key={feat} className="flex items-center gap-2">
-                              <Check className="w-3.5 h-3.5 text-[#72bdf7] flex-shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-[#a0fab8] flex-shrink-0" />
                               <span>{feat}</span>
                             </li>
                           ))}
@@ -505,23 +533,23 @@ export default function StartupRoadHomePage() {
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.45, delay: idx * 0.08 }}
                     whileHover={{ y: -5 }}
-                    className="glow-card p-6 sm:p-7 flex flex-col justify-between"
+                    className="tm-card p-6 sm:p-7 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <h3 className="text-[15px] font-semibold text-[#212121]">{tier.name}</h3>
-                        <span className="text-[10.5px] font-medium px-2.5 py-0.5 rounded-full bg-[#f8f7f7] border border-[#ebebeb] text-[#696969]">
+                        <h3 className="text-[15px] font-semibold text-[#0a1630]">{tier.name}</h3>
+                        <span className="text-[10.5px] font-medium px-2.5 py-0.5 rounded-full bg-[#eaf1ff] text-[#2463eb]">
                           {tier.expectedReach}
                         </span>
                       </div>
 
                       <div className="flex items-baseline gap-1 my-3.5">
-                        <span className="text-[32px] font-semibold tracking-[-0.035em] text-black">
+                        <span className="text-[32px] font-semibold tracking-[-0.035em] text-[#0a1630]">
                           {tier.price}
                         </span>
-                        <span className="text-xs text-[#696969]">{tier.period}</span>
+                        <span className="text-xs text-[#55607a]">{tier.period}</span>
                       </div>
-                      <p className="text-[13px] text-[#696969] mb-5">{tier.description}</p>
+                      <p className="text-[13px] text-[#55607a] mb-5">{tier.description}</p>
 
                       <LuneraButton
                         variant={tier.cta === "Contact Sales" ? "outline" : "primary"}
@@ -532,10 +560,10 @@ export default function StartupRoadHomePage() {
                         {tier.cta}
                       </LuneraButton>
 
-                      <ul className="space-y-2.5 pt-4 border-t border-[#f2f1ef] text-[13px] text-[#212121]">
+                      <ul className="space-y-2.5 pt-4 border-t border-[#e7ebf2] text-[13px] text-[#0a1630]">
                         {tier.features.map((feat) => (
                           <li key={feat} className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-[#0085ee] flex-shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#2463eb] flex-shrink-0" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -548,17 +576,15 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 6. REVIEWS + FAQ (WARM PORCELAIN + CHAMPAGNE STARS) ================= */}
-        <section className="relative py-20 bg-premium-studio border-t border-[#ebebeb] overflow-hidden">
-          <div className="absolute inset-0 bg-studio-dots opacity-40 pointer-events-none" />
-
+        {/* ================= 6. REVIEWS + FAQ (COOL ICE-BLUE CANVAS) ================= */}
+        <section className="relative py-20 tm-section-ice border-t border-[#e7ebf2] overflow-hidden">
           <div className="lunera-container relative z-10">
             <div className="mb-16">
               <div className="text-center max-w-md mx-auto mb-9">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0085ee]">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                   Client Results
                 </span>
-                <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-black mt-1.5 leading-[1.15]">
+                <h2 className="text-[24px] sm:text-[32px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1.5 leading-[1.15]">
                   Real results from real brands.
                 </h2>
               </div>
@@ -572,28 +598,28 @@ export default function StartupRoadHomePage() {
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.4, delay: idx * 0.06 }}
                     whileHover={{ y: -3 }}
-                    className="glow-card rounded-[22px] p-5 flex flex-col justify-between"
+                    className="bg-white border border-[#e7ebf2] hover:border-[#bfd4ff] rounded-[20px] p-5 flex flex-col justify-between transition-shadow hover:shadow-[0_14px_30px_-22px_rgba(36,99,235,0.28)]"
                   >
                     <div>
                       <div className="flex items-center gap-0.5 mb-2">
                         {[...Array(5)].map((_, s) => (
-                          <Star key={s} className="w-3 h-3 fill-[#c2a463] text-[#c2a463]" />
+                          <Star key={s} className="w-3 h-3 fill-[#f59e0b] text-[#f59e0b]" />
                         ))}
                       </div>
-                      <h4 className="text-[13.5px] font-semibold text-[#212121] mb-1">
+                      <h4 className="text-[13.5px] font-semibold text-[#0a1630] mb-1">
                         {item.headline}
                       </h4>
-                      <p className="text-[12px] text-[#696969] leading-relaxed mb-4">{item.quote}</p>
+                      <p className="text-[12px] text-[#55607a] leading-relaxed mb-4">{item.quote}</p>
                     </div>
-                    <div className="flex items-center gap-2.5 pt-3 border-t border-[#f2f1ef]">
+                    <div className="flex items-center gap-2.5 pt-3 border-t border-[#f3f5f8]">
                       <img
                         src={item.avatar}
                         alt={item.name}
-                        className="w-7 h-7 rounded-full object-cover border border-[#ebebeb]"
+                        className="w-7 h-7 rounded-full object-cover border border-[#e7ebf2]"
                       />
                       <div>
-                        <p className="text-xs font-semibold text-[#212121]">{item.name}</p>
-                        <p className="text-[11px] text-[#696969]">{item.role}</p>
+                        <p className="text-xs font-semibold text-[#0a1630]">{item.name}</p>
+                        <p className="text-[11px] text-[#55607a]">{item.role}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -604,16 +630,16 @@ export default function StartupRoadHomePage() {
             {/* Clean Minimalist FAQ */}
             <div
               id="faq"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-14 border-t border-[#e6e5e3] scroll-mt-20"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-14 border-t border-[#e7ebf2] scroll-mt-20"
             >
               <div className="lg:col-span-4">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0085ee]">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                   FAQ
                 </span>
-                <h2 className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] text-black mt-1.5 mb-2.5 leading-[1.15]">
+                <h2 className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] text-[#0a1630] mt-1.5 mb-2.5 leading-[1.15]">
                   Quick answers.
                 </h2>
-                <p className="text-[13px] text-[#696969] mb-5">
+                <p className="text-[13px] text-[#55607a] mb-5">
                   Everything you need to know before launching.
                 </p>
                 <LuneraButton variant="outline" href="/contact" className="text-xs px-5 py-2.5">
@@ -627,21 +653,21 @@ export default function StartupRoadHomePage() {
                   return (
                     <div
                       key={idx}
-                      className={`rounded-[20px] bg-white border transition-all overflow-hidden ${
+                      className={`rounded-[18px] bg-white border transition-all overflow-hidden ${
                         isOpen
-                          ? "border-[#0085ee]/35 shadow-[0_6px_22px_-12px_rgba(14,52,69,0.14)]"
-                          : "border-[#ebebeb] hover:border-[#d4d2ce]"
+                          ? "border-[#93b7ff] shadow-[0_6px_22px_-12px_rgba(36,99,235,0.18)]"
+                          : "border-[#e7ebf2] hover:border-[#cfd9ea]"
                       }`}
                     >
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
                         className="w-full px-5 py-3.5 flex items-center justify-between text-left gap-4 cursor-pointer"
                       >
-                        <span className="text-[13.5px] font-medium text-[#212121]">{faq.q}</span>
+                        <span className="text-[13.5px] font-medium text-[#0a1630]">{faq.q}</span>
                         <motion.span
                           animate={{ rotate: isOpen ? 45 : 0 }}
                           transition={{ duration: 0.2 }}
-                          className="text-[#696969] flex-shrink-0"
+                          className="text-[#55607a] flex-shrink-0"
                         >
                           <Plus className="w-4 h-4" />
                         </motion.span>
@@ -655,7 +681,7 @@ export default function StartupRoadHomePage() {
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.25 }}
                           >
-                            <div className="px-5 pb-4 text-[13px] text-[#696969] leading-relaxed border-t border-[#f2f1ef] pt-3">
+                            <div className="px-5 pb-4 text-[13px] text-[#55607a] leading-relaxed border-t border-[#f3f5f8] pt-3">
                               {faq.a}
                             </div>
                           </motion.div>
@@ -669,31 +695,27 @@ export default function StartupRoadHomePage() {
           </div>
         </section>
 
-        {/* ================= 7. GLOW DEEP PETROL INNER-GLOW FINAL CTA ================= */}
+        {/* ================= 7. TIDEMARK VIVID BLUE SKY + CUMULUS CLOUDS FINAL CTA ================= */}
         <section className="py-18 bg-white">
           <div className="lunera-container">
-            <div className="relative rounded-[34px] glow-petrol-surface text-white px-6 py-14 sm:py-18 text-center overflow-hidden border border-white/15">
-              <div
-                className="absolute inset-0 opacity-[0.16] pointer-events-none"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
-                }}
+            <div className="relative rounded-[32px] overflow-hidden tm-glass-frame px-6 py-16 sm:py-20 text-center text-white bg-[#0b4ecc]">
+              <img
+                src="/images/tidemark-sky.jpg"
+                alt="Blue sky with sunlit white clouds"
+                className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none"
               />
-              <div className="animate-orb-slow absolute -top-24 left-1/3 w-[440px] h-[220px] rounded-full bg-[#0085ee]/35 blur-[95px] pointer-events-none" />
-              <div className="animate-orb-slower absolute -bottom-24 right-1/3 w-[340px] h-[190px] rounded-full bg-[#34d9d9]/22 blur-[90px] pointer-events-none" />
+              <div className="tm-sky-card-overlay absolute inset-0 pointer-events-none" />
 
               <div className="relative z-10 max-w-lg mx-auto">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#e8d5a8]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/30 backdrop-blur-sm text-[11px] font-mono uppercase tracking-wider text-white mb-4">
                   Deep Research · 5 Branded IDs · Checked Before &amp; After
                 </span>
-                <h2 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.03em] text-white mt-3 mb-6 leading-[1.15]">
+                <h2 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.03em] text-white mb-6 leading-[1.15] drop-shadow-[0_2px_12px_rgba(6,20,60,0.22)]">
                   Launch 5 pages in your brand name.
                 </h2>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <LuneraButton
-                    variant="blue"
+                    variant="white"
                     onClick={() => setDeployModal(true)}
                     className="px-6 py-3 text-[13.5px] w-full sm:w-auto"
                   >
@@ -702,7 +724,7 @@ export default function StartupRoadHomePage() {
                   <LuneraButton
                     variant="outline"
                     href="/contact"
-                    className="px-6 py-3 text-[13.5px] w-full sm:w-auto !bg-white/10 !text-white !border-white/20 hover:!bg-white/15"
+                    className="px-6 py-3 text-[13.5px] w-full sm:w-auto !bg-white/15 !text-white !border-white/35 hover:!bg-white/25 backdrop-blur-md"
                   >
                     Book Free Demo
                   </LuneraButton>
@@ -718,20 +740,20 @@ export default function StartupRoadHomePage() {
       {/* ================= LAUNCH 5 PAGES MODAL ================= */}
       <AnimatePresence>
         {deployModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102329]/55 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a1630]/55 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-md bg-white border border-[#ebebeb] rounded-[28px] p-7 glow-device-shadow relative"
+              className="w-full max-w-md bg-white border border-[#e7ebf2] rounded-[28px] p-7 shadow-[0_30px_60px_-24px_rgba(10,22,48,0.45)] relative"
             >
               <button
                 onClick={() => {
                   setDeployModal(false);
                   setDeploySubmitted(false);
                 }}
-                className="absolute top-5 right-5 p-2 rounded-full hover:bg-[#f8f7f7] text-[#696969]"
+                className="absolute top-5 right-5 p-2 rounded-full hover:bg-[#f3f5f8] text-[#55607a]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -744,14 +766,14 @@ export default function StartupRoadHomePage() {
                   }}
                   className="space-y-4"
                 >
-                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#212121]">
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#0a1630]">
                     Launch Your 5 Brand Pages
                   </h3>
-                  <p className="text-xs text-[#696969]">
+                  <p className="text-xs text-[#55607a]">
                     Share your brand name &amp; WhatsApp to start deep niche research.
                   </p>
                   <div>
-                    <label className="block text-xs font-medium text-[#696969] mb-1">
+                    <label className="block text-xs font-medium text-[#55607a] mb-1">
                       Brand Name
                     </label>
                     <input
@@ -759,14 +781,14 @@ export default function StartupRoadHomePage() {
                       value={brandInput}
                       onChange={(e) => setBrandInput(e.target.value)}
                       placeholder="e.g. apexloans"
-                      className="w-full bg-[#f8f7f7] border border-[#ebebeb] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0085ee]"
+                      className="w-full bg-[#f6f8fb] border border-[#e7ebf2] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2463eb]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#696969] mb-1">
+                    <label className="block text-xs font-medium text-[#55607a] mb-1">
                       Business Type
                     </label>
-                    <select className="w-full bg-[#f8f7f7] border border-[#ebebeb] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0085ee]">
+                    <select className="w-full bg-[#f6f8fb] border border-[#e7ebf2] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2463eb]">
                       <option>FinTech &amp; Loan Agent (DSA)</option>
                       <option>Stock Market &amp; Trading Mentor</option>
                       <option>Real Estate &amp; Luxury Broker</option>
@@ -775,14 +797,14 @@ export default function StartupRoadHomePage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#696969] mb-1">
+                    <label className="block text-xs font-medium text-[#55607a] mb-1">
                       WhatsApp Number
                     </label>
                     <input
                       required
                       type="tel"
                       placeholder="+91 98765 43210"
-                      className="w-full bg-[#f8f7f7] border border-[#ebebeb] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0085ee]"
+                      className="w-full bg-[#f6f8fb] border border-[#e7ebf2] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2463eb]"
                     />
                   </div>
                   <LuneraButton type="submit" variant="blue" className="w-full py-2.5 text-sm">
@@ -791,11 +813,11 @@ export default function StartupRoadHomePage() {
                 </form>
               ) : (
                 <div className="text-center py-6">
-                  <div className="w-11 h-11 rounded-full bg-[#f0fdf4] text-[#16a34a] flex items-center justify-center mx-auto mb-3">
+                  <div className="w-11 h-11 rounded-full bg-[#e8f7ee] text-[#16a34a] flex items-center justify-center mx-auto mb-3">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
-                  <h4 className="text-base font-semibold text-[#212121] mb-1">Blueprint Queued</h4>
-                  <p className="text-xs sm:text-sm text-[#696969] mb-5">
+                  <h4 className="text-base font-semibold text-[#0a1630] mb-1">Blueprint Queued</h4>
+                  <p className="text-xs sm:text-sm text-[#55607a] mb-5">
                     We&apos;ll send your research &amp; 5-ID plan for <strong>@{cleanBrand}</strong> on WhatsApp within 2 hours.
                   </p>
                   <LuneraButton

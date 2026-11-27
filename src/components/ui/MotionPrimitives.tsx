@@ -133,11 +133,11 @@ export function AnimatedCounter({
 
   return (
     <div ref={ref} className="flex flex-col items-center justify-center text-center px-5 py-2">
-      <div className="flex items-baseline text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] text-black">
+      <div className="flex items-baseline text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] text-[#0a1630]">
         <span>{displayValue}</span>
-        <span className="text-[#0085ee]">{suffix}</span>
+        <span className="text-[#2463eb]">{suffix}</span>
       </div>
-      <span className="text-xs sm:text-[13px] text-[#696969] font-medium mt-1">{label}</span>
+      <span className="text-xs sm:text-[13px] text-[#55607a] font-medium mt-1">{label}</span>
     </div>
   );
 }
@@ -177,13 +177,13 @@ export function LuneraButton({
 }: LuneraButtonProps) {
   const variants = {
     primary:
-      "bg-[#102329] text-white hover:bg-[#163038] shadow-[0_2px_6px_rgba(16,35,41,0.22),inset_0_1px_0_rgba(255,255,255,0.16)]",
+      "bg-[#0a1630] text-white hover:bg-[#14254a] shadow-[0_6px_18px_-6px_rgba(10,22,48,0.35)]",
     outline:
-      "bg-white text-[#212121] border border-[#e5e5e5] hover:border-[#cccccc] hover:bg-[#f8f7f7] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+      "bg-white text-[#0a1630] border border-[#e7ebf2] hover:border-[#bfd4ff] hover:bg-[#f6f8fb] shadow-[0_1px_2px_rgba(10,22,48,0.04)]",
     blue:
-      "bg-gradient-to-br from-[#0085ee] to-[#72bdf7] text-white hover:opacity-95 shadow-[0_6px_22px_rgba(0,133,238,0.34),inset_0_1px_0_rgba(255,255,255,0.35)]",
+      "bg-gradient-to-r from-[#2463eb] to-[#3b7bff] text-white hover:opacity-95 shadow-[0_10px_24px_-8px_rgba(36,99,235,0.45)]",
     white:
-      "bg-white text-[#102329] hover:bg-[#f8f7f7] shadow-[0_2px_10px_rgba(0,0,0,0.12)]",
+      "bg-white text-[#0a1630] hover:bg-[#f3f7ff] shadow-[0_8px_24px_-8px_rgba(6,20,60,0.28)]",
   };
 
   const baseClass = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-[-0.01em] transition-all duration-200 cursor-pointer active:scale-[0.97] hover:scale-[1.02] ${variants[variant]} ${className}`;

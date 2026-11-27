@@ -2,35 +2,35 @@
 
 @layer base {
   :root {
-    /* Glow-inspired Warm Porcelain + Deep Petrol + Luminous Azure + Champagne Palette */
-    --glow-white: #ffffff;
-    --glow-porcelain: #f8f7f7;
-    --glow-stone: #f2f1ef;
-    --glow-border: #ebebeb;
-    --glow-border-strong: #dcdad7;
-    --glow-ink: #000000;
-    --glow-ink-soft: #212121;
-    --glow-muted: #696969;
+    /* Tidemark Agency Exact Color Tokens */
+    --tm-white: #ffffff;
+    --tm-surface: #f6f8fb;
+    --tm-surface-muted: #f3f5f8;
+    --tm-ice: #eaf1ff;
+    --tm-ice-strong: #dce7ff;
+    --tm-border: #e7ebf2;
+    --tm-border-navy: rgba(10, 22, 48, 0.08);
+    --tm-navy: #0a1630;
+    --tm-slate: #55607a;
 
-    --glow-blue: #0085ee;
-    --glow-blue-deep: #0a77c9;
-    --glow-blue-sky: #72bdf7;
-    --glow-petrol: #102329;
-    --glow-gold: #c2a463;
-    --glow-positive: #16a34a;
+    --tm-cobalt: #2463eb;
+    --tm-cobalt-deep: #0b4ecc;
+    --tm-cobalt-sky: #5b9dfa;
+    --tm-positive: #16a34a;
+    --tm-positive-bg: #e8f7ee;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--glow-white);
-  color: var(--glow-ink);
+  background-color: var(--tm-white);
+  color: var(--tm-navy);
 }
 
 body {
-  background-color: var(--glow-white);
-  color: var(--glow-ink);
-  font-family: var(--font-geist-sans), var(--font-inter-tight), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--tm-white);
+  color: var(--tm-navy);
+  font-family: var(--font-geist-sans), var(--font-inter-tight), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-feature-settings: "cv03" on, "cv04" on, "cv11" on;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -38,18 +38,18 @@ body {
 }
 
 ::selection {
-  background: var(--glow-blue);
-  color: var(--glow-white);
+  background: var(--tm-cobalt);
+  color: var(--tm-white);
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--glow-porcelain);
+  background: var(--tm-surface);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--glow-border-strong);
+  background: #cbd5e1;
   border-radius: 3px;
 }
 
@@ -68,156 +68,102 @@ body {
   }
 }
 
-/* ==================== GLOW-INSPIRED SURFACES & BACKGROUNDS ==================== */
+/* ==================== TIDEMARK AGENCY SURFACES & BACKGROUNDS ==================== */
 
-/* Subtle print-quality tactile grain */
-.bg-grain-subtle {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+/* Tidemark Hero & Banner Cobalt Sky Gradient Wash over real Clouds */
+.tm-sky-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 78, 204, 0.90) 0%,
+    rgba(28, 84, 224, 0.68) 38%,
+    rgba(36, 99, 235, 0.22) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
 }
 
-/* Edge-fading architectural hairline grid */
+/* Tidemark Featured Sky Card Wash (rich cobalt top fading gently over real clouds) */
+.tm-sky-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 78, 204, 0.94) 0%,
+    rgba(28, 84, 224, 0.84) 55%,
+    rgba(36, 99, 235, 0.68) 100%
+  );
+}
+
+/* Tidemark Signature Cool Ice-Blue Section Surface */
+.tm-section-ice {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(220, 231, 255, 0.55) 0%, rgba(243, 247, 255, 0.25) 45%, transparent 72%),
+    radial-gradient(65% 50% at 0% 100%, rgba(207, 226, 255, 0.40) 0%, transparent 65%),
+    #f6f8fb;
+}
+
+/* Tidemark Crisp White Section with subtle top radial ice-blue halo */
+.tm-section-white {
+  background:
+    radial-gradient(75% 45% at 50% 0%, rgba(220, 231, 255, 0.45) 0%, transparent 65%),
+    #ffffff;
+}
+
+/* Tidemark Signature Luminous Radial Ice-Blue Card */
+.tm-card {
+  background: radial-gradient(120% 90% at 100% 0%, #eaf1ff 0%, #f7faff 36%, #ffffff 100%);
+  border: 1px solid #e7ebf2;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(10, 22, 48, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.tm-card:hover {
+  border-color: #bfd4ff;
+  box-shadow: 0 22px 44px -26px rgba(10, 22, 48, 0.18);
+}
+
+/* Tidemark Interactive Mouse-Tracking Spotlight Layer */
+.tm-spotlight {
+  background: radial-gradient(
+    520px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    rgba(59, 130, 246, 0.14),
+    rgba(59, 130, 246, 0.04) 35%,
+    transparent 65%
+  );
+}
+
+/* Tidemark Thick Frosted White Bezel Frame (signature glass look over blue sky) */
+.tm-glass-frame {
+  border: 6px solid rgba(255, 255, 255, 0.58);
+  box-shadow: 0 30px 60px -30px rgba(6, 20, 60, 0.45);
+}
+
+/* Tidemark Cobalt Gradient Pill / Accent */
+.tm-cobalt-gradient {
+  background: linear-gradient(90deg, #2463eb 0%, #5b9dfa 100%);
+}
+
+/* Subtle Architectural Hairline Grid */
 .bg-minimal-grid {
   background-image:
-    linear-gradient(to right, rgba(16, 35, 41, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 35, 41, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(10, 22, 48, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 22, 48, 0.04) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 28%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 28%, transparent 100%);
 }
 
-/* Warm tactile dot matrix */
-.bg-studio-dots {
-  background-image: radial-gradient(rgba(16, 35, 41, 0.085) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+/* ==================== TIDEMARK MOTION KEYFRAMES ==================== */
 
-/* 1. Hero: Warm Porcelain + Luminous Sky-Azure & Champagne Mist */
-.bg-premium-hero {
-  background:
-    radial-gradient(ellipse 68% 46% at 50% -6%, rgba(0, 133, 238, 0.14), transparent 68%),
-    radial-gradient(ellipse 40% 34% at 14% 20%, rgba(194, 164, 99, 0.11), transparent 65%),
-    radial-gradient(ellipse 42% 36% at 88% 18%, rgba(114, 189, 247, 0.13), transparent 65%),
-    linear-gradient(180deg, #f8f7f7 0%, #ffffff 66%, #fcfbfb 100%);
-}
-
-/* 2. Warm Alabaster-Porcelain Studio Section (#f8f7f7) */
-.bg-premium-studio {
-  background:
-    radial-gradient(ellipse 60% 42% at 12% 0%, rgba(0, 133, 238, 0.075), transparent 66%),
-    radial-gradient(ellipse 52% 40% at 90% 100%, rgba(194, 164, 99, 0.085), transparent 66%),
-    #f8f7f7;
-}
-
-/* 3. Pure Silk White Light Section */
-.bg-premium-light {
-  background:
-    radial-gradient(ellipse 58% 40% at 50% 0%, rgba(0, 133, 238, 0.06), transparent 68%),
-    linear-gradient(180deg, #ffffff 0%, #faf9f8 100%);
-}
-
-/* 4. Flagship Spotlight Pricing Backdrop */
-.bg-premium-pricing {
-  background:
-    radial-gradient(ellipse 54% 46% at 50% 26%, rgba(0, 133, 238, 0.11), transparent 70%),
-    radial-gradient(ellipse 36% 32% at 84% 72%, rgba(194, 164, 99, 0.09), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f8f7f7 52%, #ffffff 100%);
-}
-
-/* 5. Glow Signature Deep Petrol Surface with Luminous Cyan Inner-Glow */
-.glow-petrol-surface {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% -15%, rgba(0, 133, 238, 0.34), transparent 66%),
-    radial-gradient(ellipse 50% 45% at 88% 110%, rgba(52, 217, 217, 0.18), transparent 65%),
-    #102329;
-  box-shadow:
-    inset 0px 0.6px 3px rgba(52, 217, 217, 0.04),
-    inset 0px 2.3px 11.4px rgba(52, 217, 217, 0.07),
-    inset 0px 10px 50px rgba(52, 217, 217, 0.17),
-    0px 2px 8px rgba(14, 52, 69, 0.16),
-    0px 16px 44px -10px rgba(14, 52, 69, 0.32);
-}
-
-/* Glow Signature Luminous Azure Gradient Pill/Badge */
-.glow-azure-gradient {
-  background: linear-gradient(145deg, #0085ee 0%, #72bdf7 100%);
-}
-
-/* Glow Signature 3-Layer Precision Light Card */
-.glow-card {
-  background-color: #ffffff;
-  border: 1px solid #ebebeb;
-  border-radius: 28px;
-  box-shadow:
-    0px 0.6px 1.6px -1.5px rgba(0, 0, 0, 0.16),
-    0px 2.3px 6px -3px rgba(0, 0, 0, 0.12),
-    0px 10px 26px -4.5px rgba(0, 0, 0, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.glow-card:hover {
-  border-color: rgba(0, 133, 238, 0.32);
-  box-shadow:
-    0px 0.6px 2.3px -0.6px rgba(14, 52, 69, 0.09),
-    0px 2.3px 8.7px -1.2px rgba(14, 52, 69, 0.10),
-    0px 14px 36px -6px rgba(14, 52, 69, 0.14);
-}
-
-/* Glow Signature Recessed Tactile Well (for floating hardware mockups) */
-.glow-well {
-  background: linear-gradient(180deg, #f4f3f1 0%, #f8f7f7 100%);
-  border: 1px solid #eae8e5;
-  box-shadow:
-    inset 0px 0.6px 2.5px -1.3px rgba(0, 0, 0, 0.06),
-    inset 0px 2.3px 9.6px -2.6px rgba(0, 0, 0, 0.05),
-    inset 0px 10px 42px -4px rgba(0, 0, 0, 0.02);
-}
-
-/* Glow Signature Deep Petrol Hardware Drop Shadow */
-.glow-device-shadow {
-  box-shadow:
-    0px 0.6px 2.3px -0.6px rgba(14, 52, 69, 0.11),
-    0px 2.3px 8.7px -1.2px rgba(14, 52, 69, 0.13),
-    0px 10px 38px -1.75px rgba(14, 52, 69, 0.20);
-}
-
-/* Legacy alias kept cleanly mapped to glow-card */
-.lunera-card {
-  background-color: #ffffff;
-  border: 1px solid #ebebeb;
-  border-radius: 28px;
-  box-shadow:
-    0px 0.6px 1.6px -1.5px rgba(0, 0, 0, 0.16),
-    0px 2.3px 6px -3px rgba(0, 0, 0, 0.12),
-    0px 10px 26px -4.5px rgba(0, 0, 0, 0.03);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.lunera-card:hover {
-  border-color: rgba(0, 133, 238, 0.32);
-  box-shadow:
-    0px 0.6px 2.3px -0.6px rgba(14, 52, 69, 0.09),
-    0px 2.3px 8.7px -1.2px rgba(14, 52, 69, 0.10),
-    0px 14px 36px -6px rgba(14, 52, 69, 0.14);
-}
-
-/* ==================== CRAFTED MICRO-ANIMATIONS ==================== */
-
-@keyframes float-orb {
+@keyframes tmFloat {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translateY(0px);
   }
   50% {
-    transform: translate3d(18px, -14px, 0) scale(1.06);
+    transform: translateY(-6px);
   }
 }
 
-.animate-orb-slow {
-  animation: float-orb 14s ease-in-out infinite;
-}
-
-.animate-orb-slower {
-  animation: float-orb 19s ease-in-out infinite reverse;
+.animate-tm-float {
+  animation: tmFloat 6s ease-in-out infinite;
 }
 
 @keyframes sheen-sweep {
@@ -230,7 +176,7 @@ body {
 }
 
 .animate-sheen {
-  animation: sheen-sweep 5.5s ease-in-out infinite;
+  animation: sheen-sweep 5.2s ease-in-out infinite;
 }
 
 @keyframes flow-beam {
@@ -252,4 +198,18 @@ body {
 
 .animate-flow-beam {
   animation: flow-beam 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Legacy compatibility alias */
+.lunera-card {
+  background: #ffffff;
+  border: 1px solid #e7ebf2;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(10, 22, 48, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.lunera-card:hover {
+  border-color: #bfd4ff;
+  box-shadow: 0 20px 40px -24px rgba(10, 22, 48, 0.16);
 }
