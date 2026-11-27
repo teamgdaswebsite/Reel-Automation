@@ -215,10 +215,10 @@ export default function StartupRoadHomePage() {
         {/* ================= 2. ONE CRYSTAL-CLEAR 4-STEP INTERACTIVE SYSTEM SHOWCASE ================= */}
         <section
           id="visual-proof"
-          className="relative py-14 sm:py-20 tm-section-ice border-y border-[#e7ebf2] scroll-mt-18 overflow-hidden"
+          className="relative py-10 sm:py-14 tm-section-ice border-y border-[#e7ebf2] scroll-mt-18 overflow-hidden"
         >
           <div className="lunera-container relative z-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 mb-7 sm:mb-9">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-5 mb-5 sm:mb-6">
               <div className="max-w-md">
                 <span className="text-[10.5px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider text-[#2463eb]">
                   How It Works Visually
