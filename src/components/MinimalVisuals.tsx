@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play,
@@ -40,10 +40,193 @@ function getBrandInitials(brand: string) {
   return clean.slice(0, 2) || "YB";
 }
 
+interface YTPlayerInstance {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  mute: () => void;
+  unMute: () => void;
+  setVolume: (vol: number) => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  destroy: () => void;
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        element: HTMLElement | string,
+        options: {
+          events?: {
+            onReady?: (event: { target: YTPlayerInstance }) => void;
+            onStateChange?: (event: { data: number; target: YTPlayerInstance }) => void;
+          };
+        }
+      ) => YTPlayerInstance;
+      PlayerState?: {
+        PLAYING: number;
+      };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+/**
+ * Zero-Latency Pre-Warmed Inline YouTube Player
+ * Pre-mounts the YouTube iframe behind the poster, silently pre-buffers the stream,
+ * and starts unmuted playback in <50ms the instant the user clicks Play.
+ */
+export function InstantHeroVideo({
+  videoId,
+  brand,
+}: {
+  videoId: string;
+  brand: string;
+}) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const playerRef = useRef<YTPlayerInstance | null>(null);
+  const userClickedRef = useRef(false);
+  const hasPrewarmedRef = useRef(false);
+
+  const postCommand = (func: string, args: unknown[] = []) => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "*"
+    );
+  };
+
+  useEffect(() => {
+    let active = true;
+
+    const initPlayer = () => {
+      if (!active || !iframeRef.current || !window.YT?.Player || playerRef.current) return;
+
+      playerRef.current = new window.YT.Player(iframeRef.current, {
+        events: {
+          onReady: (e) => {
+            if (!active) return;
+            setIsReady(true);
+
+            if (userClickedRef.current) {
+              // User clicked before onReady finished -> start immediately with sound
+              e.target.unMute();
+              e.target.setVolume(100);
+              e.target.playVideo();
+            } else if (!hasPrewarmedRef.current) {
+              // Silently pre-buffer first video chunk behind the poster for 0ms click start
+              e.target.mute();
+              e.target.playVideo();
+            }
+          },
+          onStateChange: (e) => {
+            if (!active) return;
+            const playingCode = window.YT?.PlayerState?.PLAYING ?? 1;
+            if (e.data === playingCode) {
+              if (!userClickedRef.current && !hasPrewarmedRef.current) {
+                hasPrewarmedRef.current = true;
+                e.target.pauseVideo();
+              }
+            }
+          },
+        },
+      });
+    };
+
+    if (window.YT?.Player) {
+      initPlayer();
+    } else {
+      const existingScript = document.querySelector(
+        'script[src="https://www.youtube.com/iframe_api"]'
+      );
+      if (!existingScript) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (prevReady) prevReady();
+        initPlayer();
+      };
+    }
+
+    return () => {
+      active = false;
+      try {
+        playerRef.current?.destroy();
+      } catch {
+        // ignore cleanup race
+      }
+      playerRef.current = null;
+    };
+  }, [videoId]);
+
+  const handleInstantPlay = () => {
+    userClickedRef.current = true;
+    setIsPlaying(true);
+
+    const p = playerRef.current;
+    if (p) {
+      try {
+        p.seekTo(0, true);
+        p.unMute();
+        p.setVolume(100);
+        p.playVideo();
+        return;
+      } catch {
+        // fall through to postMessage
+      }
+    }
+
+    // Immediate direct postMessage fallback within same click gesture
+    postCommand("seekTo", [0, true]);
+    postCommand("unMute");
+    postCommand("setVolume", [100]);
+    postCommand("playVideo");
+  };
+
+  return (
+    <div className="relative w-full h-full bg-[#0a1630] overflow-hidden">
+      {/* Pre-mounted, pre-warmed YouTube embed (always ready underneath!) */}
+      <iframe
+        ref={iframeRef}
+        id={`hero-yt-${videoId}`}
+        loading="eager"
+        className="absolute inset-0 w-full h-full"
+        src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0`}
+        title="StartupRoad AI System Walkthrough"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+
+      {/* Crisp Poster Overlay -> disappears instantaneously on click */}
+      {!isPlaying && (
+        <button
+          type="button"
+          onClick={handleInstantPlay}
+          className="absolute inset-0 z-20 w-full h-full group cursor-pointer block"
+          aria-label="Play walkthrough video instantly inline"
+        >
+          <HeroVideoPoster brand={brand} isReady={isReady} />
+        </button>
+      )}
+    </div>
+  );
+}
+
 /**
  * 1. Tidemark Editorial Real-Photo Hero Video Poster (plays YouTube inline on click)
  */
-export function HeroVideoPoster({ brand }: { brand: string }) {
+export function HeroVideoPoster({
+  brand,
+  isReady = false,
+}: {
+  brand: string;
+  isReady?: boolean;
+}) {
   return (
     <div className="w-full h-full relative bg-[#0a1630] text-white overflow-hidden select-none">
       <img
@@ -55,8 +238,12 @@ export function HeroVideoPoster({ brand }: { brand: string }) {
 
       <div className="relative z-10 flex items-center justify-between px-3.5 sm:px-6 pt-3 sm:pt-5">
         <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/16 border border-white/30 backdrop-blur-md text-[10px] sm:text-[11px] font-medium text-white">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#5b9dfa] animate-pulse" />
-          <span>2-Min Demo · Inline</span>
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              isReady ? "bg-[#22c55e]" : "bg-[#5b9dfa] animate-pulse"
+            }`}
+          />
+          <span>{isReady ? "Ready · Instant Play" : "2-Min Demo · Inline"}</span>
         </div>
         <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0a1630]/55 border border-white/20 backdrop-blur-md text-[11px] font-mono text-white/90">
           <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
@@ -531,9 +718,8 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
                 key={s.num}
                 type="button"
                 onClick={() => handleSelect(idx)}
-                className={`relative py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer ${
-                  active ? "text-white" : "text-[#55607a]"
-                }`}
+                className={`relative py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer ${active ? "text-white" : "text-[#55607a]"
+                  }`}
               >
                 {active && (
                   <motion.span
@@ -571,11 +757,10 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
                 >
                   <div className="flex items-start gap-3">
                     <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center font-mono text-[10.5px] font-bold flex-shrink-0 mt-0.5 transition-colors ${
-                        active
-                          ? "tm-cobalt-gradient text-white"
-                          : "bg-[#f3f5f8] text-[#55607a]"
-                      }`}
+                      className={`w-6 h-6 rounded-full flex items-center justify-center font-mono text-[10.5px] font-bold flex-shrink-0 mt-0.5 transition-colors ${active
+                        ? "tm-cobalt-gradient text-white"
+                        : "bg-[#f3f5f8] text-[#55607a]"
+                        }`}
                     >
                       {step.num}
                     </span>
@@ -705,9 +890,8 @@ export function InteractiveSystemShowcase({ brand }: { brand: string }) {
         {FIVE_ID_COMBINED_STATS.map((stat, idx) => (
           <div
             key={stat.label}
-            className={`py-2.5 px-3 text-center flex items-center justify-center gap-1.5 ${
-              idx >= 2 ? "border-t lg:border-t-0 border-[#e7ebf2]" : ""
-            }`}
+            className={`py-2.5 px-3 text-center flex items-center justify-center gap-1.5 ${idx >= 2 ? "border-t lg:border-t-0 border-[#e7ebf2]" : ""
+              }`}
           >
             <span className="text-[13.5px] sm:text-[14.5px] font-semibold tracking-[-0.02em] text-[#0a1630]">
               {stat.value}

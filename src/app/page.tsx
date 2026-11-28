@@ -29,7 +29,7 @@ import {
   LuneraButton,
 } from "@/components/ui/MotionPrimitives";
 import {
-  HeroVideoPoster,
+  InstantHeroVideo,
   InteractiveSystemShowcase,
 } from "@/components/MinimalVisuals";
 import {
@@ -44,7 +44,6 @@ import {
 } from "@/data/lunera-data";
 
 export default function StartupRoadHomePage() {
-  const [isPlayingHeroVideo, setIsPlayingHeroVideo] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mobileCompareTab, setMobileCompareTab] = useState<"after" | "before">("after");
   const [mobilePlanIdx, setMobilePlanIdx] = useState<number>(1);
@@ -177,24 +176,10 @@ export default function StartupRoadHomePage() {
               className="w-full max-w-[860px] rounded-[22px] sm:rounded-[28px] border-[4px] sm:border-[6px] border-white/60 shadow-[0_30px_60px_-30px_rgba(6,20,60,0.45)] overflow-hidden bg-[#0a1630]"
             >
               <div className="w-full aspect-video overflow-hidden bg-[#0a1630]">
-                {!isPlayingHeroVideo ? (
-                  <button
-                    type="button"
-                    onClick={() => setIsPlayingHeroVideo(true)}
-                    className="w-full h-full relative group cursor-pointer block"
-                    aria-label="Play walkthrough video inline"
-                  >
-                    <HeroVideoPoster brand={cleanBrand} />
-                  </button>
-                ) : (
-                  <iframe
-                    className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${LUNERA_ASSETS.heroYouTubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-                    title="StartupRoad AI System Walkthrough"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                )}
+                <InstantHeroVideo
+                  videoId={LUNERA_ASSETS.heroYouTubeId}
+                  brand={cleanBrand}
+                />
               </div>
             </motion.div>
 
