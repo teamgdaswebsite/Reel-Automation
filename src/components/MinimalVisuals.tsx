@@ -87,32 +87,33 @@ function formatVideoTime(sec: number) {
 }
 
 /**
- * Clean, Branded Zero-Latency Inline YouTube Player
- * - Pre-warms & silently pre-buffers stream behind our clarity thumbnail for 0ms click start
+ * Clean, Direct-Autoplay Hero YouTube Player
+ * - Zero thumbnail: plays directly from 0:00 on page open & every refresh (muted for instant browser autoplay)
+ * - Instantly pauses the moment the user scrolls down (zero off-screen playback)
  * - Clips out YouTube's top channel/date bar ("Niraj" / "29 Nov") & bottom YouTube branding
  * - Replaces Pause/End states with our own clean Resume/Replay overlay (zero "More videos")
- * - Provides crisp custom Play/Pause, scrub bar, Mute, and Fullscreen controls
+ * - Provides crisp custom Play/Pause, Tap for Sound pill, scrub bar, Mute, and Fullscreen controls
  */
 export function InstantHeroVideo({
   videoId,
-  brand,
 }: {
   videoId: string;
-  brand: string;
+  brand?: string;
 }) {
-  const [hasStarted, setHasStarted] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [hasEnded, setHasEnded] = useState(false);
-  const [isReady, setIsReady] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
-  const userClickedRef = useRef(false);
-  const hasPrewarmedRef = useRef(false);
+  const isPlayingRef = useRef(true);
+  const hasStartedPlayingRef = useRef(false);
+  const pausedByScrollRef = useRef(false);
+  const playScrollYRef = useRef(0);
+  const ignoreScrollUntilRef = useRef(0);
 
   const postCommand = (func: string, args: unknown[] = []) => {
     iframeRef.current?.contentWindow?.postMessage(
@@ -120,6 +121,47 @@ export function InstantHeroVideo({
       "*"
     );
   };
+
+  // On fresh page open / refresh (without anchor hash), start cleanly at top so video plays from 0:00
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      ignoreScrollUntilRef.current = Date.now() + 350;
+      playScrollYRef.current = 0;
+      window.scrollTo(0, 0);
+    } else {
+      playScrollYRef.current = window.scrollY;
+    }
+  }, []);
+
+  // Immediately pause as soon as the user scrolls
+  useEffect(() => {
+    const handleScroll = () => {
+      if (document.fullscreenElement) return;
+      if (Date.now() < ignoreScrollUntilRef.current) return;
+      const delta = Math.abs(window.scrollY - playScrollYRef.current);
+      if (delta > 35) {
+        pausedByScrollRef.current = true;
+        if (isPlayingRef.current) {
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+          try {
+            playerRef.current
+              ? playerRef.current.pauseVideo()
+              : postCommand("pauseVideo");
+          } catch {
+            postCommand("pauseVideo");
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -131,7 +173,6 @@ export function InstantHeroVideo({
         events: {
           onReady: (e) => {
             if (!active) return;
-            setIsReady(true);
             try {
               const dur = e.target.getDuration();
               if (dur > 0) setDuration(dur);
@@ -139,15 +180,27 @@ export function InstantHeroVideo({
               // ignore
             }
 
-            if (userClickedRef.current) {
-              e.target.unMute();
-              e.target.setVolume(100);
-              e.target.playVideo();
-            } else if (!hasPrewarmedRef.current) {
-              // Silently pre-buffer initial segment behind our poster for 0ms click playback
-              e.target.mute();
-              e.target.playVideo();
+            if (pausedByScrollRef.current) {
+              e.target.pauseVideo();
+              isPlayingRef.current = false;
+              setIsPlaying(false);
+              return;
             }
+
+            // Always start from the very beginning (0:00) on open/refresh
+            try {
+              const ct = e.target.getCurrentTime();
+              if (!Number.isFinite(ct) || ct > 1.5 || ct === 0) {
+                e.target.seekTo(0, true);
+              }
+            } catch {
+              e.target.seekTo(0, true);
+            }
+            e.target.mute();
+            e.target.playVideo();
+            isPlayingRef.current = true;
+            setIsPlaying(true);
+            setIsMuted(true);
           },
           onStateChange: (e) => {
             if (!active) return;
@@ -156,11 +209,14 @@ export function InstantHeroVideo({
             const ENDED = window.YT?.PlayerState?.ENDED ?? 0;
 
             if (e.data === PLAYING) {
-              if (!userClickedRef.current && !hasPrewarmedRef.current) {
-                hasPrewarmedRef.current = true;
+              if (pausedByScrollRef.current) {
                 e.target.pauseVideo();
+                isPlayingRef.current = false;
+                setIsPlaying(false);
                 return;
               }
+              hasStartedPlayingRef.current = true;
+              isPlayingRef.current = true;
               setIsPlaying(true);
               setHasEnded(false);
               try {
@@ -169,9 +225,13 @@ export function InstantHeroVideo({
               } catch {
                 // ignore
               }
-            } else if (e.data === PAUSED && userClickedRef.current) {
-              setIsPlaying(false);
-            } else if (e.data === ENDED && userClickedRef.current) {
+            } else if (e.data === PAUSED) {
+              if (hasStartedPlayingRef.current || pausedByScrollRef.current) {
+                isPlayingRef.current = false;
+                setIsPlaying(false);
+              }
+            } else if (e.data === ENDED) {
+              isPlayingRef.current = false;
               setIsPlaying(false);
               setHasEnded(true);
             }
@@ -225,6 +285,7 @@ export function InstantHeroVideo({
           setDuration(dur);
           if (dur - ct <= 0.35 && ct > 1) {
             p.pauseVideo();
+            isPlayingRef.current = false;
             setIsPlaying(false);
             setHasEnded(true);
             setCurrentTime(dur);
@@ -237,9 +298,10 @@ export function InstantHeroVideo({
     return () => clearInterval(interval);
   }, [isPlaying]);
 
-  const startFromBeginning = () => {
-    userClickedRef.current = true;
-    setHasStarted(true);
+  const replayFromStart = () => {
+    pausedByScrollRef.current = false;
+    playScrollYRef.current = window.scrollY;
+    isPlayingRef.current = true;
     setHasEnded(false);
     setIsPlaying(true);
     setIsMuted(false);
@@ -263,12 +325,13 @@ export function InstantHeroVideo({
   };
 
   const togglePlayPause = () => {
-    if (!hasStarted || hasEnded) {
-      startFromBeginning();
+    if (hasEnded) {
+      replayFromStart();
       return;
     }
     const p = playerRef.current;
-    if (isPlaying) {
+    if (isPlayingRef.current) {
+      isPlayingRef.current = false;
       setIsPlaying(false);
       try {
         p ? p.pauseVideo() : postCommand("pauseVideo");
@@ -276,6 +339,9 @@ export function InstantHeroVideo({
         postCommand("pauseVideo");
       }
     } else {
+      pausedByScrollRef.current = false;
+      playScrollYRef.current = window.scrollY;
+      isPlayingRef.current = true;
       setIsPlaying(true);
       try {
         if (p) {
@@ -293,6 +359,30 @@ export function InstantHeroVideo({
     }
   };
 
+  const handleUnmutePill = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsMuted(false);
+    const p = playerRef.current;
+    try {
+      if (p) {
+        p.unMute();
+        p.setVolume(100);
+        if (!isPlayingRef.current) {
+          pausedByScrollRef.current = false;
+          playScrollYRef.current = window.scrollY;
+          isPlayingRef.current = true;
+          setIsPlaying(true);
+          p.playVideo();
+        }
+      } else {
+        postCommand("unMute");
+        postCommand("setVolume", [100]);
+      }
+    } catch {
+      postCommand("unMute");
+    }
+  };
+
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
     const nextMuted = !isMuted;
@@ -307,6 +397,7 @@ export function InstantHeroVideo({
           p.setVolume(100);
         } else {
           postCommand("unMute");
+          postCommand("setVolume", [100]);
         }
       }
     } catch {
@@ -350,41 +441,40 @@ export function InstantHeroVideo({
     >
       {/* Strict 16:9 clipped viewport so 130px top & 130px bottom letterbox clipping stays exact even in fullscreen */}
       <div className="relative w-full max-h-full aspect-video overflow-hidden bg-[#070f23]">
-        {/* Pre-mounted YouTube iframe: controls=0 + pointer-events-none + 130px top/bottom letterbox clip
-            completely hides YouTube's top channel/date bar ("Niraj" / "29 Nov") & bottom YouTube logo while keeping 100% of 16:9 video */}
+        {/* Direct Autoplay YouTube iframe: autoplay=1&mute=1&start=0 + controls=0 + pointer-events-none + 130px top/bottom clip
+            plays instantly from 0:00 on load/refresh with ZERO channel icon ("Niraj"), ZERO date, and ZERO YouTube watermark */}
         <iframe
           ref={iframeRef}
           id={`hero-yt-${videoId}`}
           loading="eager"
           className="pointer-events-none absolute left-0 w-full h-[calc(100%+260px)] -top-[130px]"
-          src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0`}
+          src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&start=0&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0`}
           title="StartupRoad AI System Walkthrough"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         />
 
-        {/* 1. INITIAL CLARITY THUMBNAIL (Instant 0ms Click-to-Play) */}
-        {!hasStarted && (
+        {/* 1. TRANSPARENT CLICK SHIELD (Toggles Play/Pause & blocks any YouTube redirect) */}
+        <div
+          onClick={togglePlayPause}
+          className="absolute inset-0 z-20 cursor-pointer"
+          aria-label={isPlaying ? "Pause video" : "Play video"}
+        />
+
+        {/* 2. SLEEK FLOATING UNMUTE PILL WHILE AUTOPLAYING MUTED */}
+        {isPlaying && isMuted && (
           <button
             type="button"
-            onClick={startFromBeginning}
-            className="absolute inset-0 z-30 w-full h-full group cursor-pointer block text-left"
-            aria-label="Play walkthrough video instantly inline"
+            onClick={handleUnmutePill}
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#060f26]/80 hover:bg-[#060f26]/95 border border-white/25 backdrop-blur-md text-[11px] sm:text-xs font-medium text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all cursor-pointer"
+            aria-label="Unmute video"
           >
-            <HeroVideoPoster brand={brand} isReady={isReady} />
+            <VolumeX className="w-3.5 h-3.5 text-[#7db6ff]" />
+            <span>Tap for Sound</span>
           </button>
         )}
 
-        {/* 2. TRANSPARENT CLICK SHIELD WHILE PLAYING (Toggles Play/Pause & blocks any YouTube redirect) */}
-        {hasStarted && (
-          <div
-            onClick={togglePlayPause}
-            className="absolute inset-0 z-20 cursor-pointer"
-            aria-label={isPlaying ? "Pause video" : "Play video"}
-          />
-        )}
-
         {/* 3. CLEAN PAUSED / ENDED OVERLAY (100% hides YouTube's "More videos" shelf & channel bar) */}
-        {hasStarted && !isPlaying && (
+        {!isPlaying && (
           <button
             type="button"
             onClick={togglePlayPause}
@@ -398,194 +488,68 @@ export function InstantHeroVideo({
               )}
             </div>
             <span className="text-xs sm:text-sm font-semibold text-white">
-              {hasEnded ? "Replay Walkthrough" : "Resume Video"}
+              {hasEnded ? "Replay Video" : "Resume Video"}
             </span>
           </button>
         )}
 
         {/* 4. SLEEK CUSTOM MINIMALIST CONTROLS BAR (Zero YouTube Logo, Zero Channel Link, Zero Date) */}
-        {hasStarted && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className={`absolute bottom-0 inset-x-0 z-40 px-3 sm:px-4 pb-2.5 sm:pb-3 pt-8 bg-gradient-to-t from-[#070f23]/92 via-[#070f23]/45 to-transparent transition-opacity duration-200 ${
+            isPlaying ? "opacity-0 group-hover/player:opacity-100 focus-within:opacity-100" : "opacity-100"
+          }`}
+        >
+          {/* Interactive Progress Scrubber */}
           <div
-            onClick={(e) => e.stopPropagation()}
-            className={`absolute bottom-0 inset-x-0 z-40 px-3 sm:px-4 pb-2.5 sm:pb-3 pt-8 bg-gradient-to-t from-[#070f23]/92 via-[#070f23]/45 to-transparent transition-opacity duration-200 ${
-              isPlaying ? "opacity-0 group-hover/player:opacity-100 focus-within:opacity-100" : "opacity-100"
-            }`}
+            onClick={handleSeek}
+            className="w-full h-3 flex items-center cursor-pointer group/bar mb-1.5"
           >
-            {/* Interactive Progress Scrubber */}
-            <div
-              onClick={handleSeek}
-              className="w-full h-3 flex items-center cursor-pointer group/bar mb-1.5"
-            >
-              <div className="w-full h-1 group-hover/bar:h-1.5 bg-white/25 rounded-full overflow-hidden transition-all">
-                <div
-                  style={{ width: `${progressPct}%` }}
-                  className="h-full bg-gradient-to-r from-[#3b82f6] to-[#60a5fa] rounded-full"
-                />
-              </div>
+            <div className="w-full h-1 group-hover/bar:h-1.5 bg-white/25 rounded-full overflow-hidden transition-all">
+              <div
+                style={{ width: `${progressPct}%` }}
+                className="h-full bg-gradient-to-r from-[#3b82f6] to-[#60a5fa] rounded-full"
+              />
             </div>
+          </div>
 
-            <div className="flex items-center justify-between gap-3 text-white">
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={togglePlayPause}
-                  aria-label={isPlaying ? "Pause" : "Play"}
-                  className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-3.5 h-3.5 fill-white" />
-                  ) : (
-                    <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  aria-label={isMuted ? "Unmute" : "Mute"}
-                  className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                </button>
-
-                <span className="text-[11px] font-mono text-white/85">
-                  {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
-                </span>
-              </div>
+          <div className="flex items-center justify-between gap-3 text-white">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={togglePlayPause}
+                aria-label={isPlaying ? "Pause" : "Play"}
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                {isPlaying ? (
+                  <Pause className="w-3.5 h-3.5 fill-white" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
+                )}
+              </button>
 
               <button
                 type="button"
-                onClick={handleFullscreen}
-                aria-label="Toggle fullscreen"
+                onClick={toggleMute}
+                aria-label={isMuted ? "Unmute" : "Mute"}
                 className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
               </button>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
-/**
- * 1. High-Clarity Editorial Hero Video Thumbnail (Clearly explains what is inside the video!)
- */
-export function HeroVideoPoster({
-  brand,
-  isReady = false,
-}: {
-  brand: string;
-  isReady?: boolean;
-}) {
-  const initials = getBrandInitials(brand);
-
-  return (
-    <div className="w-full h-full relative bg-[#071128] text-white overflow-hidden select-none">
-      {/* Subtle Cobalt-Navy Editorial Studio Backdrop */}
-      <img
-        src="/images/tidemark-sky.jpg"
-        alt="StartupRoad AI Demo Thumbnail"
-        className="absolute inset-0 w-full h-full object-cover object-bottom opacity-35 scale-[1.03] group-hover:scale-106 transition-transform duration-700"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#060f26]/95 via-[#0a1c46]/88 to-[#0b4ecc]/65" />
-      <div
-        className="absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "22px 22px",
-        }}
-      />
-
-      {/* Main Split Editorial Thumbnail Layout */}
-      <div className="relative z-10 w-full h-full p-4 sm:p-8 flex items-center justify-between gap-4 sm:gap-8">
-        {/* LEFT SIDE: Crystal-Clear Video Promise + Instant Play CTA */}
-        <div className="flex-1 text-left max-w-[440px]">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/12 border border-white/25 backdrop-blur-md text-[10px] sm:text-[11px] font-medium text-white mb-2.5 sm:mb-4">
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isReady ? "bg-[#22c55e]" : "bg-[#60a5fa] animate-pulse"
-              }`}
-            />
-            <span>{isReady ? "Ready · Instant Play" : "System Walkthrough"}</span>
-          </div>
-
-          <h3 className="text-[17px] min-[400px]:text-[20px] sm:text-[28px] lg:text-[32px] font-semibold tracking-[-0.03em] leading-[1.12] text-white mb-1.5 sm:mb-2.5">
-            How 5 Branded Pages
-            <br />
-            <span className="text-[#7db6ff]">Bring Daily Leads.</span>
-          </h3>
-
-          <p className="sm:hidden text-[10px] text-white/75 mb-2 leading-snug">
-            5 Pages · 500+ Branded Reels · Bio Leads
-          </p>
-          <p className="hidden sm:block text-[13px] text-white/80 leading-relaxed mb-5 max-w-sm">
-            Watch the real workflow: 5 branded IDs, Reel Brand Template, Pinned Comment Promo &amp; Bio-Link Sales.
-          </p>
-
-          {/* High-Contrast Play Pill Button */}
-          <div className="inline-flex items-center gap-2.5 sm:gap-3 mt-0.5 sm:mt-0">
-            <div className="relative flex items-center justify-center">
-              <motion.span
-                animate={{ scale: [1, 1.38, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
-                className="absolute w-10 h-10 sm:w-14 sm:h-14 rounded-full border-2 border-white/60"
-              />
-              <div className="w-9 h-9 sm:w-13 sm:h-13 rounded-full bg-white text-[#0b4ecc] flex items-center justify-center shadow-[0_12px_32px_rgba(36,99,235,0.55)] group-hover:scale-110 transition-transform duration-300 relative z-10">
-                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-[#0b4ecc] ml-0.5" />
-              </div>
-            </div>
-            <div>
-              <span className="block text-[11.5px] sm:text-[13.5px] font-semibold text-white leading-tight">
-                Play Demo Now
-              </span>
-              <span className="block text-[9.5px] sm:text-[11px] text-[#a9cbff]">
-                Plays right here · No redirect
+              <span className="text-[11px] font-mono text-white/85">
+                {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
               </span>
             </div>
-          </div>
-        </div>
 
-        {/* RIGHT SIDE: Crisp Mini Visual Preview of What's Inside the Video (Reel + 5 IDs + Bio Link) */}
-        <div className="flex items-center gap-3 flex-shrink-0">
-          {/* Mini Live Reel Card (visible on mobile & desktop for instant visual clarity) */}
-          <div className="w-[78px] min-[400px]:w-[88px] sm:w-[126px] lg:w-[144px] aspect-[9/14.5] rounded-[14px] sm:rounded-[18px] border-2 border-white/30 bg-[#0a1630] overflow-hidden shadow-[0_20px_40px_-14px_rgba(0,0,0,0.6)] flex flex-col justify-between relative group-hover:-translate-y-1 transition-transform duration-500">
-            <div className="relative z-10 tm-cobalt-gradient px-1.5 sm:px-2 py-1 sm:py-1.5 flex items-center gap-1 sm:gap-1.5">
-              <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-white text-[#2463eb] text-[6.5px] sm:text-[7px] font-bold flex items-center justify-center flex-shrink-0">
-                {initials}
-              </div>
-              <span className="text-[7px] sm:text-[8px] font-semibold text-white truncate">
-                @{brand}.official
-              </span>
-            </div>
-            <img
-              src="/images/real-reel-founder.jpg"
-              alt="Reel Preview"
-              className="absolute inset-0 w-full h-full object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a1630]/90 via-transparent to-[#0b4ecc]/20" />
-            <div className="relative z-10 mt-auto p-1.5 sm:p-2 text-center">
-              <span className="inline-block text-[6.5px] sm:text-[7.5px] font-semibold bg-[#16a34a] text-white px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">
-                Tap Bio Link →
-              </span>
-            </div>
-          </div>
-
-          {/* 3 Floating Clarity Feature Chips */}
-          <div className="hidden md:flex flex-col gap-2 w-[150px]">
-            <div className="rounded-xl bg-white/12 border border-white/20 backdrop-blur-md px-3 py-2 text-left">
-              <span className="text-[9px] font-mono text-[#93c5fd] block">01 · SETUP</span>
-              <span className="text-[11px] font-semibold text-white">5 Branded Pages</span>
-            </div>
-            <div className="rounded-xl bg-white/12 border border-white/20 backdrop-blur-md px-3 py-2 text-left">
-              <span className="text-[9px] font-mono text-[#93c5fd] block">02 · TRAFFIC</span>
-              <span className="text-[11px] font-semibold text-white">500+ Reels / mo</span>
-            </div>
-            <div className="rounded-xl bg-[#16a34a]/25 border border-[#86efac]/40 backdrop-blur-md px-3 py-2 text-left">
-              <span className="text-[9px] font-mono text-[#a0fab8] block">03 · SALES</span>
-              <span className="text-[11px] font-semibold text-white">Comments + Bio Link</span>
-            </div>
+            <button
+              type="button"
+              onClick={handleFullscreen}
+              aria-label="Toggle fullscreen"
+              className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </div>
