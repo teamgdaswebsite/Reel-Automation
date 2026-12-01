@@ -2,7 +2,7 @@ export const LUNERA_ASSETS = {
   heroSkyBg: "/images/tidemark-sky.jpg",
   // Replace this YouTube Video ID with your own walkthrough video ID anytime:
   heroYouTubeId: "Bw7AWGoE6RM",
-  whatsappNumber: "919876543210",
+  whatsappNumber: "919939862765",
   avatars: [
     "/images/real-avatar-1.jpg",
     "/images/real-reel-founder.jpg",
